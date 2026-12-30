@@ -1,0 +1,88 @@
+{
+  "ideas_cohort": {
+    "patient_total": 442,
+    "control_total": 100,
+    "patient_surface_qc_excluded": 14,
+    "control_surface_qc_excluded": 4,
+    "no_in_window_followup_after_qc": 26,
+    "ambiguous_or_missing_outcome_after_qc_and_window": 6,
+    "min_month": 9,
+    "target_month": 12,
+    "max_month": 15
+  },
+  "ideas_outcome": {
+    "n": 396,
+    "labels": {
+      "0": 220,
+      "1": 176
+    },
+    "label_meaning": {
+      "0": "seizure-free",
+      "1": "recurrence"
+    },
+    "unit": "patient",
+    "folds": 5,
+    "roles_in_folds": {
+      "train": 3,
+      "val": 1,
+      "test": 1
+    }
+  },
+  "ideas_patient_control": {
+    "n": 524,
+    "labels": {
+      "0": 96,
+      "1": 428
+    },
+    "label_meaning": {
+      "0": "healthy control",
+      "1": "patient"
+    },
+    "label_mapping_status": "1 patient, 0 control",
+    "unit": "subject",
+    "folds": 5,
+    "roles_in_folds": {
+      "train": 3,
+      "val": 1,
+      "test": 1
+    }
+  },
+  "intra": {
+    "n": 1909,
+    "labels": {
+      "0": 1694,
+      "1": 215
+    },
+    "label_meaning": {
+      "0": "healthy segment",
+      "1": "aneurysmal segment"
+    },
+    "label_mapping_status": "1 aneurysmal segment, 0 healthy segment",
+    "released_source_models": 103,
+    "unit": "vessel segment grouped by complete source model",
+    "folds": 5,
+    "roles_in_folds": {
+      "train": 3,
+      "val": 1,
+      "test": 1
+    }
+  },
+  "scanobjectnn": {
+    "variant": "PB_T50_RS",
+    "labels": {},
+    "released_n_approx": 15000,
+    "released_object_instances": 2902,
+    "classes": 15,
+    "label_mapping_status": "zero-based category index 0-14",
+    "unit": "official sample",
+    "folds": 1,
+    "validation_subset_of": "official train"
+  },
+  "training_seeds_unchanged_splits": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ]
+}

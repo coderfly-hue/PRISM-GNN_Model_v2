@@ -1,0 +1,33 @@
+{
+  "status": "Implementation defaults for optimiser, schedule, sampler, loss and metric conventions.",
+  "defaults": {
+    "optimizer_betas": [
+      0.9,
+      0.999
+    ],
+    "optimizer_eps": 1e-08,
+    "min_delta": 0,
+    "tie_in_checkpoint": "first",
+    "lr_by_epoch": "epoch e in 1..10: base*e/10; then cosine from epoch 10 to 300 inclusive",
+    "amp_if_cuda": "fp16 with GradScaler; clip after unscale",
+    "workers": 0,
+    "drop_last": false,
+    "intra_sampler": "inverse training class count; with replacement; number of draws = training sample count",
+    "medical_neural_baseline_gamma": 2.0,
+    "medical_neural_baseline_gamma_reason": "Same balanced loss for all neural comparisons; gamma=2 is stated explicitly for the PRISM family.",
+    "G_alpha_geo": 1.0,
+    "G_alpha_feat": 1.0,
+    "G_reason": "reuse prior-assisted compatibility settings except the external contribution",
+    "loss_epsilon": 1e-08,
+    "loss_reduction": "average over samples; last interaction stage for regularizers",
+    "auc_pr": "average precision (step); report trapezoidal PR area separately for checking",
+    "ece": "top-label confidence, 15 equal-width bins [0,1]; last bin closed, argmax, ties go to class 0",
+    "threshold": "average validation probabilities over seeds first; maximum finite Youden threshold on [0,1], largest on ties; positive if p>=t",
+    "paired_bootstrap": "IDEAS by fold and label; IntrA by fold and whole source; Scan by whole object, paired across seeds",
+    "labels": {
+      "ideas_patient_control": "1 patient, 0 control",
+      "intra": "1 aneurysmal, 0 healthy",
+      "scanobjectnn": "0 to 14 in verified official order"
+    }
+  }
+}

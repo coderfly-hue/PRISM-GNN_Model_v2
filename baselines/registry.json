@@ -1,0 +1,531 @@
+{
+  "schema_version": 1,
+  "status": "method_configuration_index",
+  "scope": "methods contains 13 base methods and 5 late-fusion variants. specified lists the key parameters and modes for each method. Conventional names are not original repository argument names. adapter_suggestion records the integration used in this project; integration_notes records the adapter settings that belong to each method. Other keys support verification and do not act as training settings.",
+  "protocol": {
+    "partition_and_seed": "same_per_task_across_methods",
+    "point_inputs": "same_within_task_and_sampling_scheme",
+    "medical_neural_loss": "class_balanced",
+    "scanobjectnn_neural_loss": "multiclass_cross_entropy",
+    "selection": {
+      "medical": "validation_auc",
+      "scanobjectnn": "validation_oa"
+    },
+    "head_replacement_applies_to": "segmentation_or_general_feature_backbones",
+    "replacement_head": [
+      "global_pool",
+      "two_layer_mlp",
+      "dropout",
+      "linear"
+    ],
+    "clinical_information": {
+      "pre": {
+        "fields": [
+          "duration_pre",
+          "age_pre",
+          "age_onset",
+          "freq_pre",
+          "lesion_side",
+          "sex"
+        ],
+        "ban_including_indicators": [
+          "age_surgery",
+          "surgery_location",
+          "pathology_group",
+          "duration_full",
+          "freq_full"
+        ]
+      },
+      "full": {
+        "fields": [
+          "duration_full",
+          "age_surgery",
+          "surgery_location",
+          "pathology_group",
+          "age_onset",
+          "freq_full",
+          "lesion_side",
+          "sex"
+        ]
+      }
+    }
+  },
+  "methods": {
+    "dgcnn": {
+      "name": "DGCNN",
+      "kind": "point",
+      "tasks": [
+        "ideas_outcome",
+        "ideas_patient_control",
+        "intra",
+        "scanobjectnn"
+      ],
+      "settings": [
+        "geometry"
+      ],
+      "backbone": null,
+      "mechanism": "Dynamic graphs in feature space and EdgeConv.",
+      "adapter_suggestion": "Feed each sample's point features into EdgeConv in the expected layout; begin width changes with the paired features of the first layer. Construct graphs independently per sample and verify that the embedding output has 1024 dimensions.",
+      "specified": {
+        "k": 20,
+        "embedding_dim": 1024
+      },
+      "integration_notes": "Channels used for first-graph distances, self-loops, EdgeConv stacking, and pooling combinations"
+    },
+    "point_transformer": {
+      "name": "Point Transformer",
+      "kind": "point",
+      "tasks": [
+        "ideas_outcome",
+        "ideas_patient_control",
+        "intra",
+        "scanobjectnn"
+      ],
+      "settings": [
+        "geometry"
+      ],
+      "backbone": null,
+      "mechanism": "Local vector self-attention.",
+      "adapter_suggestion": "Pass positions and features separately and enforce sample boundaries in neighborhoods. When a batch contains multiple objects, each point's 16 neighbors must come from the same object.",
+      "specified": {
+        "neighbors": 16,
+        "feature_width": 64
+      },
+      "integration_notes": "Layer count and width scaling, positional encoding, downsampling rules, and attention grouping"
+    },
+    "pointmlp": {
+      "name": "PointMLP",
+      "kind": "point",
+      "tasks": [
+        "ideas_outcome",
+        "ideas_patient_control",
+        "intra",
+        "scanobjectnn"
+      ],
+      "settings": [
+        "geometry"
+      ],
+      "backbone": null,
+      "mechanism": "Residual pointwise MLP.",
+      "adapter_suggestion": "Adapt the input projection to the matching channel count, gather point features and coordinates together using group indices, and preserve residual paths. Verify group size and embedding dimension.",
+      "specified": {
+        "embedding_dim": 64,
+        "neighbors": 24
+      },
+      "integration_notes": "Backbone variant, number of grouping centers, local normalization, and number of residual blocks"
+    },
+    "pointnext": {
+      "name": "PointNeXt",
+      "kind": "point",
+      "tasks": [
+        "ideas_outcome",
+        "ideas_patient_control",
+        "intra",
+        "scanobjectnn"
+      ],
+      "settings": [
+        "geometry"
+      ],
+      "backbone": null,
+      "mechanism": "Multiscale hierarchical feature extraction.",
+      "adapter_suggestion": "Perform the backbone's internal hierarchical grouping and downsampling on the common point set. Disable its original augmentation to avoid duplicating augmentation in the shared pipeline.",
+      "specified": {
+        "initial_width": 32,
+        "neighbors": 32
+      },
+      "integration_notes": "Model scale, hierarchical strides, radii, blocks and channels per stage"
+    },
+    "repsurf": {
+      "name": "RepSurf",
+      "kind": "point",
+      "tasks": [
+        "ideas_outcome",
+        "ideas_patient_control",
+        "intra",
+        "scanobjectnn"
+      ],
+      "settings": [
+        "geometry"
+      ],
+      "backbone": null,
+      "mechanism": "Local umbrella surfaces.",
+      "adapter_suggestion": "Construct local umbrella surfaces from coordinates, keeping supplied normals and curvature aligned with sampling indices. Check numerical stability of degenerate triangles using repeated points.",
+      "specified": {
+        "neighbors": 8,
+        "surface_representation": "umbrella"
+      },
+      "integration_notes": "Inclusion of center points in neighborhoods, vertex order, normal orientation, degeneracy handling, companion backbone"
+    },
+    "ptv3": {
+      "name": "PTv3",
+      "kind": "point",
+      "tasks": [
+        "ideas_outcome",
+        "ideas_patient_control",
+        "intra",
+        "scanobjectnn"
+      ],
+      "settings": [
+        "geometry"
+      ],
+      "backbone": null,
+      "mechanism": "Serialized neighborhood mapping and Transformer.",
+      "adapter_suggestion": "Construct coordinates, features, and sample boundaries, supplying spatial indices required by the chosen implementation. Preserve the inverse serialization mapping to exclude padding from readout and prevent cross-sample attention.",
+      "specified": {
+        "patch_size": 128,
+        "encoder_width": 64
+      },
+      "integration_notes": "Grid resolution, serialization order, layer count, head count, padding, and attention implementation"
+    },
+    "pointmamba": {
+      "name": "PointMamba",
+      "kind": "point",
+      "tasks": [
+        "ideas_outcome",
+        "ideas_patient_control",
+        "intra",
+        "scanobjectnn"
+      ],
+      "settings": [
+        "geometry"
+      ],
+      "backbone": null,
+      "mechanism": "Space-filling curve ordering and state-space modeling.",
+      "adapter_suggestion": "Generate 256-dimensional tokens from groups of 32 points. Record group centers and sequence order, initialize state independently for each sample, and verify that the number of valid groups is unchanged by ordering.",
+      "specified": {
+        "token_width": 256,
+        "group_size": 32
+      },
+      "integration_notes": "Number of groups, ordering curve and direction, state dimension, depth, selective-scan operator version"
+    },
+    "spectral_informed_mamba": {
+      "name": "Spectral Informed Mamba",
+      "kind": "point",
+      "tasks": [
+        "ideas_outcome",
+        "ideas_patient_control",
+        "intra",
+        "scanobjectnn"
+      ],
+      "settings": [
+        "geometry"
+      ],
+      "backbone": null,
+      "mechanism": "Organizes point sequences using graph Laplacian spectral information.",
+      "adapter_suggestion": "Compute the spectral order per sample. Link nearest neighbors, spectral bases, and point indices; recompute when augmentation changes geometry. Repeat inference on the same point set to check ordering stability.",
+      "specified": {
+        "spectral_neighbors": 16,
+        "embedding_width": 128
+      },
+      "integration_notes": "Graph weights and Laplacian normalization, spectral dimension, sign and repeated-eigenvalue handling, solver, state-space implementation"
+    },
+    "pointmil": {
+      "name": "PointMIL",
+      "kind": "point",
+      "tasks": [
+        "ideas_outcome",
+        "ideas_patient_control",
+        "intra",
+        "scanobjectnn"
+      ],
+      "settings": [
+        "geometry"
+      ],
+      "backbone": null,
+      "mechanism": "Multiple-instance learning and intrinsic point-level explanations.",
+      "adapter_suggestion": "Form a separate bag for each sample, preserve instance attention pooling, and mask invalid instances. For explanation evaluation, save the mapping from instances back to original point indices.",
+      "specified": {
+        "instance_embedding_width": 128,
+        "pooling": "attention"
+      },
+      "integration_notes": "Instance granularity and count, instance encoder, attention scoring, and mapping point-level attribution back to the input"
+    },
+    "gspoint": {
+      "name": "GSPoint",
+      "kind": "point",
+      "tasks": [
+        "ideas_outcome",
+        "ideas_patient_control",
+        "intra",
+        "scanobjectnn"
+      ],
+      "settings": [
+        "geometry"
+      ],
+      "backbone": null,
+      "mechanism": "Smooths graph connections and enhances local geometric descriptors.",
+      "adapter_suggestion": "Verify that the smoothing strength is passed to the backbone's graph-smoothing module. Save the indices and training artifacts of all three sampling protocols separately; do not substitute main-experiment weights for retraining.",
+      "specified": {
+        "neighbors": 16,
+        "smoothing_strength": 0.3
+      },
+      "integration_notes": "Smoothing operator, applied layers and iterations, local descriptors, graph refresh frequency, implementation version"
+    },
+    "eckconv": {
+      "name": "ECKConv",
+      "kind": "point",
+      "tasks": [
+        "ideas_outcome",
+        "ideas_patient_control",
+        "intra",
+        "scanobjectnn"
+      ],
+      "settings": [
+        "geometry"
+      ],
+      "backbone": null,
+      "mechanism": "Continuous SE(3)-equivariant coordinate convolution kernels.",
+      "adapter_suggestion": "Pass positions, vectors, and scalars according to backbone conventions; rotate normals consistently with coordinates. Compare outputs and intermediate features before and after rigid transformations to check that adaptation preserves equivariance.",
+      "specified": {
+        "neighbors": 16,
+        "kernel_width": 64
+      },
+      "integration_notes": "Kernel parameterization, orders and channel types, equivariant readout, neighborhood truncation, numerical tolerance"
+    },
+    "clinical_mlp": {
+      "name": "Clinical MLP",
+      "kind": "clinical",
+      "tasks": [
+        "ideas_outcome"
+      ],
+      "settings": [
+        "pre",
+        "full"
+      ],
+      "backbone": null,
+      "mechanism": "Structured data only, including standardized continuous values, categorical embeddings, and missingness indicators.",
+      "adapter_suggestion": "Concatenate training-fold-standardized continuous fields, a 16-dimensional embedding for each categorical variable, and observation indicators. Pass them through hidden layers of 128 and 64 units and map to binary classes.",
+      "specified": {
+        "hidden_dims": [
+          128,
+          64
+        ],
+        "embedding_dim": 16,
+        "dropout": 0.3
+      },
+      "integration_notes": "Activation, normalization, exact dropout placement, vocabularies, unknown-category encoding"
+    },
+    "clinical_xgboost": {
+      "name": "Clinical XGBoost",
+      "kind": "clinical",
+      "tasks": [
+        "ideas_outcome"
+      ],
+      "settings": [
+        "pre",
+        "full"
+      ],
+      "backbone": null,
+      "mechanism": "Structured data only, fold-specific preprocessing, binary logistic objective.",
+      "adapter_suggestion": "Combine continuous values and indicators with categorical one-hot encodings fitted on the training fold. Map column sampling to colsample_bytree and set random_state to the run seed. Output the recurrence-class probability.",
+      "specified": {
+        "n_estimators": 400,
+        "max_depth": 3,
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "column_sampling_ratio": 0.8,
+        "objective": "binary:logistic"
+      },
+      "integration_notes": "Software version, categorical and missing-value handling, column sampling level, sample weights, regularization, tree-building method, early stopping"
+    },
+    "pointnext_late": {
+      "name": "PointNeXt + late fusion",
+      "kind": "late_fusion",
+      "tasks": [
+        "ideas_outcome"
+      ],
+      "settings": [
+        "pre",
+        "full"
+      ],
+      "backbone": "pointnext",
+      "mechanism": "Compare late-fusion methods separately by information set, using the same preoperative anatomical information and clinical variables within each group.",
+      "adapter_suggestion": "Preserve the final-stage set features and record the correspondence between centers and original points. The corresponding base backbone settings may be retained, following the common region-pooling and late-concatenation approach described below.",
+      "specified": {
+        "fusion": "late",
+        "shared_anatomical_information": true,
+        "shared_clinical_information": true
+      },
+      "integration_notes": "Specific region injection method, clinical branch, fusion position and width, whether backbone settings are fully reused, and joint-training or freezing strategy."
+    },
+    "ptv3_late": {
+      "name": "PTv3 + late fusion",
+      "kind": "late_fusion",
+      "tasks": [
+        "ideas_outcome"
+      ],
+      "settings": [
+        "pre",
+        "full"
+      ],
+      "backbone": "ptv3",
+      "mechanism": "Compare late-fusion methods separately by information set, using the same preoperative anatomical information and clinical variables within each group.",
+      "adapter_suggestion": "Recover sample boundaries and valid tokens, mask padding, then extract the sample vector. The corresponding base backbone settings may be retained, following the common region-pooling and late-concatenation approach described below.",
+      "specified": {
+        "fusion": "late",
+        "shared_anatomical_information": true,
+        "shared_clinical_information": true
+      },
+      "integration_notes": "Specific region injection method, clinical branch, fusion position and width, whether backbone settings are fully reused, and joint-training or freezing strategy."
+    },
+    "pointmamba_late": {
+      "name": "PointMamba + late fusion",
+      "kind": "late_fusion",
+      "tasks": [
+        "ideas_outcome"
+      ],
+      "settings": [
+        "pre",
+        "full"
+      ],
+      "backbone": "pointmamba",
+      "mechanism": "Compare late-fusion methods separately by information set, using the same preoperative anatomical information and clinical variables within each group.",
+      "adapter_suggestion": "Aggregate valid sequences per sample and record the sampling groups and centers corresponding to tokens. The corresponding base backbone settings may be retained, following the common region-pooling and late-concatenation approach described below.",
+      "specified": {
+        "fusion": "late",
+        "shared_anatomical_information": true,
+        "shared_clinical_information": true
+      },
+      "integration_notes": "Specific region injection method, clinical branch, fusion position and width, whether backbone settings are fully reused, and joint-training or freezing strategy."
+    },
+    "gspoint_late": {
+      "name": "GSPoint + late fusion",
+      "kind": "late_fusion",
+      "tasks": [
+        "ideas_outcome"
+      ],
+      "settings": [
+        "pre",
+        "full"
+      ],
+      "backbone": "gspoint",
+      "mechanism": "Compare late-fusion methods separately by information set, using the same preoperative anatomical information and clinical variables within each group.",
+      "adapter_suggestion": "Preserve graph-smoothed outputs and original point indices; do not use clinical values as graph-construction distances. The corresponding base backbone settings may be retained, following the common region-pooling and late-concatenation approach described below.",
+      "specified": {
+        "fusion": "late",
+        "shared_anatomical_information": true,
+        "shared_clinical_information": true
+      },
+      "integration_notes": "Specific region injection method, clinical branch, fusion position and width, whether backbone settings are fully reused, and joint-training or freezing strategy."
+    },
+    "eckconv_late": {
+      "name": "ECKConv + late fusion",
+      "kind": "late_fusion",
+      "tasks": [
+        "ideas_outcome"
+      ],
+      "settings": [
+        "pre",
+        "full"
+      ],
+      "backbone": "eckconv",
+      "mechanism": "Compare late-fusion methods separately by information set, using the same preoperative anatomical information and clinical variables within each group.",
+      "adapter_suggestion": "Concatenate the clinical representation after forming sample-level invariants in the equivariant branch. The corresponding base backbone settings may be retained, following the common region-pooling and late-concatenation approach described below.",
+      "specified": {
+        "fusion": "late",
+        "shared_anatomical_information": true,
+        "shared_clinical_information": true
+      },
+      "integration_notes": "Specific region injection method, clinical branch, fusion position and width, whether backbone settings are fully reused, and joint-training or freezing strategy."
+    }
+  },
+  "late_fusion_suggestion": {
+    "status": "adapter_configuration",
+    "anatomy": "region_pool_from_mapped_point_features",
+    "clinical": "clinical_mlp_penultimate",
+    "fusion": "concatenate_before_classifier",
+    "backbone_params": "initialise_from_backbone_settings",
+    "tuning": "validation_only"
+  },
+  "prism_ablation": {
+    "point_only": {
+      "name": "Point-level representation only",
+      "description": "Point-level representation only",
+      "adapter_suggestion": "Point-level readout only; verify which auxiliary losses are retained."
+    },
+    "region_only": {
+      "name": "Region-level representation only",
+      "description": "Region-level representation only",
+      "adapter_suggestion": "Region-level readout only; verify whether the point-level head is still trained."
+    },
+    "point_region_concat": {
+      "name": "Point--region concatenation",
+      "description": "Point and region concatenation",
+      "adapter_suggestion": "Concatenate both global representations without adaptive weighting."
+    },
+    "point_region_adaptive": {
+      "name": "Adaptive point--region fusion",
+      "description": "Adaptive point-region fusion",
+      "adapter_suggestion": "Combine representations using adaptive weights and verify differences from A5."
+    },
+    "gp": {
+      "name": "PRISM-GNN-GP: adaptive fusion + evidence consistency",
+      "description": "GP adaptive fusion with evidence consistency",
+      "adapter_suggestion": "Enable priors and evidence consistency without structured variables."
+    },
+    "late_full": {
+      "name": "Auxiliary late concatenation (Full)",
+      "description": "Full late concatenation",
+      "adapter_suggestion": "Concatenate the Full clinical summary after the geometry readout of the prior-enabled backbone."
+    },
+    "region_modulation_full": {
+      "name": "Region-feature modulation (Full)",
+      "description": "Full region-feature modulation",
+      "adapter_suggestion": "Enable region-feature modulation and disable the conditional relation gate. Verify whether the final classifier still concatenates the clinical summary."
+    },
+    "late_pre": {
+      "name": "Preoperative late concatenation",
+      "description": "Pre late concatenation",
+      "adapter_suggestion": "Concatenate only the Pre clinical summary after the geometry readout of the prior-enabled backbone."
+    },
+    "m_pre": {
+      "name": "PRISM-GNN-M-Pre",
+      "description": "Strictly preoperative",
+      "adapter_suggestion": "Use Pre only and enable region-feature and relation modulation."
+    },
+    "pre_surgery": {
+      "name": "Preoperative + surgical information",
+      "description": "Preoperative plus surgical information",
+      "adapter_suggestion": "Hold Pre fields fixed and add actual surgical location and corresponding observation indicators. Verify the exact field list."
+    },
+    "pre_pathology": {
+      "name": "Preoperative + histopathology",
+      "description": "Preoperative plus histopathology",
+      "adapter_suggestion": "Hold Pre fields fixed and add pathology grouping and corresponding observation indicators. Verify the exact field list."
+    },
+    "m_full": {
+      "name": "PRISM-GNN-M-Full",
+      "description": "Full information",
+      "adapter_suggestion": "Use all eight Full fields and their observation indicators; enable region-feature and relation modulation."
+    }
+  },
+  "secondary_controls": {
+    "missingness_only": {
+      "task": "ideas_outcome",
+      "model": "logistic_regression",
+      "inputs": "eight_binary_missingness_indicators_full",
+      "fit": "train",
+      "mask_permutations_within_test_fold": 100
+    },
+    "age_sex_only": {
+      "task": "ideas_patient_control",
+      "model": "logistic_regression",
+      "inputs": [
+        "age",
+        "sex"
+      ],
+      "fit": "train"
+    },
+    "error_detection": {
+      "task": "ideas_outcome",
+      "setting": "pre",
+      "model": "logistic_regression",
+      "inputs": [
+        "1 - predicted_class_probability",
+        "1 - cross_level_spearman_rho"
+      ],
+      "fit": "validation",
+      "target": "incorrect_prediction"
+    }
+  }
+}

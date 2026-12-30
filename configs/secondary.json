@@ -1,0 +1,218 @@
+{
+  "scope": "Secondary experiment specifications. Run completion is recorded separately; specify all widths, perturbations, fold IDs and seeds before execution.",
+  "component_ablation": {
+    "cumulative": [
+      "A1 point encoder with global attention",
+      "A2 add surface frame",
+      "A3 add dynamic graph",
+      "A4 add region graph AND prior",
+      "A5 add bidirectional interaction",
+      "A6 add evidence consistency (GP)",
+      "M-Full add auxiliary conditioning"
+    ],
+    "G_descriptor": [
+      "Cartesian displacement",
+      "difference of normalized PCA eigenvalue triples",
+      "surface frame"
+    ],
+    "G_neighborhood": [
+      "static Euclidean",
+      "dynamic feature",
+      "hybrid"
+    ],
+    "factorial": [
+      "prior off / graph off",
+      "prior on / graph off",
+      "G",
+      "GP"
+    ],
+    "factorial_hold": "retain soft pooling, feedback and evidence consistency; no clinical variables"
+  },
+  "interaction": {
+    "assignments": [
+      "hard",
+      "fixed atlas",
+      "learned soft without prior",
+      "prior-guided soft"
+    ],
+    "G_propagation": [
+      "point to region",
+      "region to point",
+      "both"
+    ],
+    "T": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "fixed_gate": {
+      "T": 2,
+      "value": 0.5
+    }
+  },
+  "graph": {
+    "strategies": [
+      "none",
+      "uniform",
+      "Euclidean KNN",
+      "feature KNN",
+      "fixed structural prior",
+      "learned dense",
+      "individual sparse"
+    ],
+    "stability": {
+      "models": [
+        "G",
+        "GP"
+      ],
+      "draws": 10,
+      "points": 4096,
+      "frozen": true,
+      "dropout": false,
+      "metrics": [
+        "assignment-weighted RMS compactness",
+        "within-hemisphere projection then hard-label ARI",
+        "Hungarian alignment and Jaccard of directed active edges excluding loops"
+      ]
+    }
+  },
+  "evidence": [
+    "points only",
+    "regions only",
+    "concatenate",
+    "adaptive",
+    "GP + evidence consistency",
+    "Full late concatenation",
+    "Full region feature modulation",
+    "Pre late concatenation",
+    "M-Pre",
+    "Pre + surgery",
+    "Pre + histopathology",
+    "M-Full"
+  ],
+  "stress": {
+    "point_dropout": [
+      0,
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5
+    ],
+    "transforms": [
+      "limited axial",
+      "SO(3)",
+      "anisotropic scaling",
+      "translation"
+    ],
+    "patch_remove": [
+      0.1,
+      0.2
+    ],
+    "nonuniform_ratio": [
+      2,
+      4
+    ],
+    "rms_normal_displacement": [
+      0.005,
+      0.01
+    ],
+    "deformation_draws": 5,
+    "recompute": "normals and curvature after coordinate deformation; no fine-tuning; average pooled OOF AUC over realizations"
+  },
+  "missing": {
+    "full_extra_mask": [
+      0,
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5
+    ],
+    "others": [
+      "one at a time",
+      "duration + onset + frequency",
+      "location + pathology",
+      "whole training-fold patterns vs matched random count"
+    ],
+    "preserve_natural_missingness": true,
+    "shuffled_mask_control_repetitions": 100
+  },
+  "one_at_a_time_validation_only": {
+    "K": [
+      8,
+      16,
+      24,
+      32,
+      48,
+      64
+    ],
+    "k": [
+      8,
+      12,
+      16,
+      24,
+      32
+    ],
+    "T": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "lambda_indices": [
+      6,
+      2,
+      4
+    ],
+    "values_each": [
+      0,
+      0.001,
+      0.01,
+      0.1,
+      1
+    ],
+    "lambda2_caveat": "geometry initialization with prior only in regularization; distinct from GP"
+  },
+  "efficiency": {
+    "batch": 1,
+    "warmup_passes": 100,
+    "timed_passes": 1000,
+    "include_dynamic_graph": true,
+    "scalability_models": [
+      "G",
+      "GSPoint"
+    ],
+    "points": [
+      1024,
+      2048,
+      4096,
+      8192
+    ],
+    "reference_million_parameters": {
+      "G": 7.6,
+      "M": 8.1
+    }
+  },
+  "explanation": {
+    "IntrA_top_fraction_IoU": 0.2,
+    "stability_noise_std": 0.01,
+    "stability_repeats": 10,
+    "IDEAS_M_Pre_deletion_rates": [
+      0,
+      0.05,
+      0.1,
+      0.15,
+      0.2
+    ],
+    "target": "original prediction; clinical data fixed",
+    "attribution": "permute a single variable among test subjects",
+    "error_detection": "fit confidence + consistency logistic regression on validation only"
+  },
+  "confounding": {
+    "matching": "1:1 within held-out fold, exact sex, no replacement, age within 5 years; extra protocol match in acquisition analysis; paired resampling",
+    "subgroups": "age, sex, disease duration in M-Pre; omit only unavailable stratifier"
+  }
+}

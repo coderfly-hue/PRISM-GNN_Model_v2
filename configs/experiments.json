@@ -1,0 +1,5185 @@
+{
+  "ideas_outcome__prism_g__geometry__stratified": {
+    "status": "experiment_configuration",
+    "task": "ideas_outcome",
+    "method": "prism_g",
+    "kind": "prism",
+    "setting": "geometry",
+    "sampling": "stratified",
+    "n_classes": 2,
+    "folds": 5,
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "n_points": 4096,
+    "raw_channels": [
+      "xyz",
+      "normal",
+      "curvature"
+    ],
+    "external_atlas": false,
+    "clinical": [],
+    "model_settings": {
+      "hidden_dim": 128,
+      "point_k": 16,
+      "latent_regions": 32,
+      "interaction_stages": 2,
+      "hybrid_distance": {
+        "alpha_p": 1.0,
+        "alpha_n": 0.5,
+        "alpha_kappa": 0.5,
+        "alpha_h": 0.1
+      },
+      "temperature": 0.5,
+      "eta_s": 1.0,
+      "sigma_R": 0.2,
+      "normalization": "row sparsemax",
+      "lambda_bal": 1.0,
+      "lambda_order": [
+        "aux",
+        "pri",
+        "assign",
+        "graph",
+        "smooth",
+        "evi",
+        "pred"
+      ],
+      "external_prior": false,
+      "beta": 0.0,
+      "alpha_pri": 0.0,
+      "lambda": [
+        0.2,
+        0,
+        0.01,
+        0.01,
+        0.01,
+        0.1,
+        0.1
+      ]
+    },
+    "implementation_options": {
+      "alpha_geo": 1.0,
+      "alpha_feat": 1.0,
+      "neural_defaults": "See implementation_defaults.json for AdamW, warmup, clipping order, early stopping, sampler and loss conventions"
+    },
+    "requires_verified_assignments": true,
+    "training": {
+      "optimizer": "AdamW",
+      "learning_rate": 0.001,
+      "weight_decay": 0.0001,
+      "max_epochs": 300,
+      "linear_warmup_epochs": 10,
+      "schedule_after_warmup": "cosine",
+      "minimum_learning_rate": 1e-06,
+      "gradient_norm_clip": 5.0,
+      "classification_head_dropout": 0.3,
+      "mixed_precision": true,
+      "early_stopping_patience_epochs": 40,
+      "checkpoint": "best validation score",
+      "mode": "max",
+      "class_balance": "medical: n / (C * n_c), from training only before any balancing; ScanObjectNN: 1",
+      "batch_size": 8,
+      "select": "AUC",
+      "train_augmentation": {
+        "rotation_degrees": [
+          -10,
+          10
+        ],
+        "isotropic_scale": [
+          0.9,
+          1.1
+        ],
+        "jitter_std": 0.005,
+        "jitter_abs_clip": 0.02,
+        "dropout_max": 0.1
+      },
+      "train_sampler": "shuffle",
+      "loss": "class-balanced focal",
+      "gamma": 2.0,
+      "class_weights": "training_counts"
+    }
+  },
+  "ideas_outcome__prism_gp__prior__stratified": {
+    "status": "experiment_configuration",
+    "task": "ideas_outcome",
+    "method": "prism_gp",
+    "kind": "prism",
+    "setting": "prior",
+    "sampling": "stratified",
+    "n_classes": 2,
+    "folds": 5,
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "n_points": 4096,
+    "raw_channels": [
+      "xyz",
+      "normal",
+      "curvature"
+    ],
+    "external_atlas": true,
+    "clinical": [],
+    "model_settings": {
+      "hidden_dim": 128,
+      "point_k": 16,
+      "latent_regions": 32,
+      "interaction_stages": 2,
+      "hybrid_distance": {
+        "alpha_p": 1.0,
+        "alpha_n": 0.5,
+        "alpha_kappa": 0.5,
+        "alpha_h": 0.1
+      },
+      "temperature": 0.5,
+      "eta_s": 1.0,
+      "sigma_R": 0.2,
+      "normalization": "row sparsemax",
+      "lambda_bal": 1.0,
+      "lambda_order": [
+        "aux",
+        "pri",
+        "assign",
+        "graph",
+        "smooth",
+        "evi",
+        "pred"
+      ],
+      "external_prior": true,
+      "beta": 1.0,
+      "alpha_pri": 0.5,
+      "alpha_geo": 1.0,
+      "alpha_feat": 1.0,
+      "lambda": [
+        0.2,
+        0.1,
+        0.01,
+        0.01,
+        0.01,
+        0.1,
+        0.1
+      ]
+    },
+    "implementation_options": {
+      "neural_defaults": "See implementation_defaults.json for AdamW, warmup, clipping order, early stopping, sampler and loss conventions"
+    },
+    "requires_verified_assignments": true,
+    "training": {
+      "optimizer": "AdamW",
+      "learning_rate": 0.001,
+      "weight_decay": 0.0001,
+      "max_epochs": 300,
+      "linear_warmup_epochs": 10,
+      "schedule_after_warmup": "cosine",
+      "minimum_learning_rate": 1e-06,
+      "gradient_norm_clip": 5.0,
+      "classification_head_dropout": 0.3,
+      "mixed_precision": true,
+      "early_stopping_patience_epochs": 40,
+      "checkpoint": "best validation score",
+      "mode": "max",
+      "class_balance": "medical: n / (C * n_c), from training only before any balancing; ScanObjectNN: 1",
+      "batch_size": 8,
+      "select": "AUC",
+      "train_augmentation": {
+        "rotation_degrees": [
+          -10,
+          10
+        ],
+        "isotropic_scale": [
+          0.9,
+          1.1
+        ],
+        "jitter_std": 0.005,
+        "jitter_abs_clip": 0.02,
+        "dropout_max": 0.1
+      },
+      "train_sampler": "shuffle",
+      "loss": "class-balanced focal",
+      "gamma": 2.0,
+      "class_weights": "training_counts"
+    }
+  },
+  "ideas_outcome__prism_m__pre__stratified": {
+    "status": "experiment_configuration",
+    "task": "ideas_outcome",
+    "method": "prism_m",
+    "kind": "prism",
+    "setting": "pre",
+    "sampling": "stratified",
+    "n_classes": 2,
+    "folds": 5,
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "n_points": 4096,
+    "raw_channels": [
+      "xyz",
+      "normal",
+      "curvature"
+    ],
+    "external_atlas": true,
+    "clinical": [
+      "disease duration at preoperative assessment",
+      "age at preoperative assessment if available",
+      "age at onset",
+      "preoperative seizure frequency",
+      "MRI lesion side",
+      "sex"
+    ],
+    "model_settings": {
+      "hidden_dim": 128,
+      "point_k": 16,
+      "latent_regions": 32,
+      "interaction_stages": 2,
+      "hybrid_distance": {
+        "alpha_p": 1.0,
+        "alpha_n": 0.5,
+        "alpha_kappa": 0.5,
+        "alpha_h": 0.1
+      },
+      "temperature": 0.5,
+      "eta_s": 1.0,
+      "sigma_R": 0.2,
+      "normalization": "row sparsemax",
+      "lambda_bal": 1.0,
+      "lambda_order": [
+        "aux",
+        "pri",
+        "assign",
+        "graph",
+        "smooth",
+        "evi",
+        "pred"
+      ],
+      "external_prior": true,
+      "beta": 1.0,
+      "alpha_pri": 0.5,
+      "alpha_geo": 1.0,
+      "alpha_feat": 1.0,
+      "lambda": [
+        0.2,
+        0.1,
+        0.01,
+        0.01,
+        0.01,
+        0.1,
+        0.1
+      ]
+    },
+    "implementation_options": {
+      "neural_defaults": "See implementation_defaults.json for AdamW, warmup, clipping order, early stopping, sampler and loss conventions"
+    },
+    "requires_verified_assignments": true,
+    "training": {
+      "optimizer": "AdamW",
+      "learning_rate": 0.001,
+      "weight_decay": 0.0001,
+      "max_epochs": 300,
+      "linear_warmup_epochs": 10,
+      "schedule_after_warmup": "cosine",
+      "minimum_learning_rate": 1e-06,
+      "gradient_norm_clip": 5.0,
+      "classification_head_dropout": 0.3,
+      "mixed_precision": true,
+      "early_stopping_patience_epochs": 40,
+      "checkpoint": "best validation score",
+      "mode": "max",
+      "class_balance": "medical: n / (C * n_c), from training only before any balancing; ScanObjectNN: 1",
+      "batch_size": 8,
+      "select": "AUC",
+      "train_augmentation": {
+        "rotation_degrees": [
+          -10,
+          10
+        ],
+        "isotropic_scale": [
+          0.9,
+          1.1
+        ],
+        "jitter_std": 0.005,
+        "jitter_abs_clip": 0.02,
+        "dropout_max": 0.1
+      },
+      "train_sampler": "shuffle",
+      "loss": "class-balanced focal",
+      "gamma": 2.0,
+      "class_weights": "training_counts"
+    }
+  },
+  "ideas_outcome__prism_m__full__stratified": {
+    "status": "experiment_configuration",
+    "task": "ideas_outcome",
+    "method": "prism_m",
+    "kind": "prism",
+    "setting": "full",
+    "sampling": "stratified",
+    "n_classes": 2,
+    "folds": 5,
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "n_points": 4096,
+    "raw_channels": [
+      "xyz",
+      "normal",
+      "curvature"
+    ],
+    "external_atlas": true,
+    "clinical": [
+      "disease duration",
+      "age at surgery",
+      "actual surgical location",
+      "postoperative pathology group",
+      "age at onset",
+      "seizure frequency",
+      "MRI lesion side",
+      "sex"
+    ],
+    "model_settings": {
+      "hidden_dim": 128,
+      "point_k": 16,
+      "latent_regions": 32,
+      "interaction_stages": 2,
+      "hybrid_distance": {
+        "alpha_p": 1.0,
+        "alpha_n": 0.5,
+        "alpha_kappa": 0.5,
+        "alpha_h": 0.1
+      },
+      "temperature": 0.5,
+      "eta_s": 1.0,
+      "sigma_R": 0.2,
+      "normalization": "row sparsemax",
+      "lambda_bal": 1.0,
+      "lambda_order": [
+        "aux",
+        "pri",
+        "assign",
+        "graph",
+        "smooth",
+        "evi",
+        "pred"
+      ],
+      "external_prior": true,
+      "beta": 1.0,
+      "alpha_pri": 0.5,
+      "alpha_geo": 1.0,
+      "alpha_feat": 1.0,
+      "lambda": [
+        0.2,
+        0.1,
+        0.01,
+        0.01,
+        0.01,
+        0.1,
+        0.1
+      ]
+    },
+    "implementation_options": {
+      "neural_defaults": "See implementation_defaults.json for AdamW, warmup, clipping order, early stopping, sampler and loss conventions"
+    },
+    "requires_verified_assignments": true,
+    "training": {
+      "optimizer": "AdamW",
+      "learning_rate": 0.001,
+      "weight_decay": 0.0001,
+      "max_epochs": 300,
+      "linear_warmup_epochs": 10,
+      "schedule_after_warmup": "cosine",
+      "minimum_learning_rate": 1e-06,
+      "gradient_norm_clip": 5.0,
+      "classification_head_dropout": 0.3,
+      "mixed_precision": true,
+      "early_stopping_patience_epochs": 40,
+      "checkpoint": "best validation score",
+      "mode": "max",
+      "class_balance": "medical: n / (C * n_c), from training only before any balancing; ScanObjectNN: 1",
+      "batch_size": 8,
+      "select": "AUC",
+      "train_augmentation": {
+        "rotation_degrees": [
+          -10,
+          10
+        ],
+        "isotropic_scale": [
+          0.9,
+          1.1
+        ],
+        "jitter_std": 0.005,
+        "jitter_abs_clip": 0.02,
+        "dropout_max": 0.1
+      },
+      "train_sampler": "shuffle",
+      "loss": "class-balanced focal",
+      "gamma": 2.0,
+      "class_weights": "training_counts"
+    }
+  },
+  "ideas_outcome__dgcnn__geometry__stratified": {
+    "status": "experiment_configuration",
+    "task": "ideas_outcome",
+    "method": "dgcnn",
+    "kind": "point",
+    "setting": "geometry",
+    "sampling": "stratified",
+    "n_classes": 2,
+    "folds": 5,
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "n_points": 4096,
+    "raw_channels": [
+      "xyz",
+      "normal",
+      "curvature"
+    ],
+    "external_atlas": false,
+    "clinical": [],
+    "model_settings": {
+      "k": 20,
+      "embedding_dim": 1024
+    },
+    "implementation_options": {
+      "gamma_for_shared_loss": 2.0,
+      "neural_defaults": "See implementation_defaults.json for AdamW, warmup, clipping order, early stopping, sampler and loss conventions"
+    },
+    "requires_verified_assignments": true,
+    "training": {
+      "optimizer": "AdamW",
+      "learning_rate": 0.001,
+      "weight_decay": 0.0001,
+      "max_epochs": 300,
+      "linear_warmup_epochs": 10,
+      "schedule_after_warmup": "cosine",
+      "minimum_learning_rate": 1e-06,
+      "gradient_norm_clip": 5.0,
+      "classification_head_dropout": 0.3,
+      "mixed_precision": true,
+      "early_stopping_patience_epochs": 40,
+      "checkpoint": "best validation score",
+      "mode": "max",
+      "class_balance": "medical: n / (C * n_c), from training only before any balancing; ScanObjectNN: 1",
+      "batch_size": 8,
+      "select": "AUC",
+      "train_augmentation": {
+        "rotation_degrees": [
+          -10,
+          10
+        ],
+        "isotropic_scale": [
+          0.9,
+          1.1
+        ],
+        "jitter_std": 0.005,
+        "jitter_abs_clip": 0.02,
+        "dropout_max": 0.1
+      },
+      "train_sampler": "shuffle",
+      "loss": "class-balanced focal",
+      "gamma": 2.0,
+      "class_weights": "training_counts"
+    }
+  },
+  "ideas_outcome__point_transformer__geometry__stratified": {
+    "status": "experiment_configuration",
+    "task": "ideas_outcome",
+    "method": "point_transformer",
+    "kind": "point",
+    "setting": "geometry",
+    "sampling": "stratified",
+    "n_classes": 2,
+    "folds": 5,
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "n_points": 4096,
+    "raw_channels": [
+      "xyz",
+      "normal",
+      "curvature"
+    ],
+    "external_atlas": false,
+    "clinical": [],
+    "model_settings": {
+      "neighbors": 16,
+      "feature_width": 64
+    },
+    "implementation_options": {
+      "gamma_for_shared_loss": 2.0,
+      "neural_defaults": "See implementation_defaults.json for AdamW, warmup, clipping order, early stopping, sampler and loss conventions"
+    },
+    "requires_verified_assignments": true,
+    "training": {
+      "optimizer": "AdamW",
+      "learning_rate": 0.001,
+      "weight_decay": 0.0001,
+      "max_epochs": 300,
+      "linear_warmup_epochs": 10,
+      "schedule_after_warmup": "cosine",
+      "minimum_learning_rate": 1e-06,
+      "gradient_norm_clip": 5.0,
+      "classification_head_dropout": 0.3,
+      "mixed_precision": true,
+      "early_stopping_patience_epochs": 40,
+      "checkpoint": "best validation score",
+      "mode": "max",
+      "class_balance": "medical: n / (C * n_c), from training only before any balancing; ScanObjectNN: 1",
+      "batch_size": 8,
+      "select": "AUC",
+      "train_augmentation": {
+        "rotation_degrees": [
+          -10,
+          10
+        ],
+        "isotropic_scale": [
+          0.9,
+          1.1
+        ],
+        "jitter_std": 0.005,
+        "jitter_abs_clip": 0.02,
+        "dropout_max": 0.1
+      },
+      "train_sampler": "shuffle",
+      "loss": "class-balanced focal",
+      "gamma": 2.0,
+      "class_weights": "training_counts"
+    }
+  },
+  "ideas_outcome__pointmlp__geometry__stratified": {
+    "status": "experiment_configuration",
+    "task": "ideas_outcome",
+    "method": "pointmlp",
+    "kind": "point",
+    "setting": "geometry",
+    "sampling": "stratified",
+    "n_classes": 2,
+    "folds": 5,
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "n_points": 4096,
+    "raw_channels": [
+      "xyz",
+      "normal",
+      "curvature"
+    ],
+    "external_atlas": false,
+    "clinical": [],
+    "model_settings": {
+      "embedding_dim": 64,
+      "neighbors": 24
+    },
+    "implementation_options": {
+      "gamma_for_shared_loss": 2.0,
+      "neural_defaults": "See implementation_defaults.json for AdamW, warmup, clipping order, early stopping, sampler and loss conventions"
+    },
+    "requires_verified_assignments": true,
+    "training": {
+      "optimizer": "AdamW",
+      "learning_rate": 0.001,
+      "weight_decay": 0.0001,
+      "max_epochs": 300,
+      "linear_warmup_epochs": 10,
+      "schedule_after_warmup": "cosine",
+      "minimum_learning_rate": 1e-06,
+      "gradient_norm_clip": 5.0,
+      "classification_head_dropout": 0.3,
+      "mixed_precision": true,
+      "early_stopping_patience_epochs": 40,
+      "checkpoint": "best validation score",
+      "mode": "max",
+      "class_balance": "medical: n / (C * n_c), from training only before any balancing; ScanObjectNN: 1",
+      "batch_size": 8,
+      "select": "AUC",
+      "train_augmentation": {
+        "rotation_degrees": [
+          -10,
+          10
+        ],
+        "isotropic_scale": [
+          0.9,
+          1.1
+        ],
+        "jitter_std": 0.005,
+        "jitter_abs_clip": 0.02,
+        "dropout_max": 0.1
+      },
+      "train_sampler": "shuffle",
+      "loss": "class-balanced focal",
+      "gamma": 2.0,
+      "class_weights": "training_counts"
+    }
+  },
+  "ideas_outcome__pointnext__geometry__stratified": {
+    "status": "experiment_configuration",
+    "task": "ideas_outcome",
+    "method": "pointnext",
+    "kind": "point",
+    "setting": "geometry",
+    "sampling": "stratified",
+    "n_classes": 2,
+    "folds": 5,
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "n_points": 4096,
+    "raw_channels": [
+      "xyz",
+      "normal",
+      "curvature"
+    ],
+    "external_atlas": false,
+    "clinical": [],
+    "model_settings": {
+      "initial_width": 32,
+      "neighbors": 32
+    },
+    "implementation_options": {
+      "gamma_for_shared_loss": 2.0,
+      "neural_defaults": "See implementation_defaults.json for AdamW, warmup, clipping order, early stopping, sampler and loss conventions"
+    },
+    "requires_verified_assignments": true,
+    "training": {
+      "optimizer": "AdamW",
+      "learning_rate": 0.001,
+      "weight_decay": 0.0001,
+      "max_epochs": 300,
+      "linear_warmup_epochs": 10,
+      "schedule_after_warmup": "cosine",
+      "minimum_learning_rate": 1e-06,
+      "gradient_norm_clip": 5.0,
+      "classification_head_dropout": 0.3,
+      "mixed_precision": true,
+      "early_stopping_patience_epochs": 40,
+      "checkpoint": "best validation score",
+      "mode": "max",
+      "class_balance": "medical: n / (C * n_c), from training only before any balancing; ScanObjectNN: 1",
+      "batch_size": 8,
+      "select": "AUC",
+      "train_augmentation": {
+        "rotation_degrees": [
+          -10,
+          10
+        ],
+        "isotropic_scale": [
+          0.9,
+          1.1
+        ],
+        "jitter_std": 0.005,
+        "jitter_abs_clip": 0.02,
+        "dropout_max": 0.1
+      },
+      "train_sampler": "shuffle",
+      "loss": "class-balanced focal",
+      "gamma": 2.0,
+      "class_weights": "training_counts"
+    }
+  },
+  "ideas_outcome__repsurf__geometry__stratified": {
+    "status": "experiment_configuration",
+    "task": "ideas_outcome",
+    "method": "repsurf",
+    "kind": "point",
+    "setting": "geometry",
+    "sampling": "stratified",
+    "n_classes": 2,
+    "folds": 5,
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "n_points": 4096,
+    "raw_channels": [
+      "xyz",
+      "normal",
+      "curvature"
+    ],
+    "external_atlas": false,
+    "clinical": [],
+    "model_settings": {
+      "neighbors": 8,
+      "surface_representation": "umbrella"
+    },
+    "implementation_options": {
+      "gamma_for_shared_loss": 2.0,
+      "neural_defaults": "See implementation_defaults.json for AdamW, warmup, clipping order, early stopping, sampler and loss conventions"
+    },
+    "requires_verified_assignments": true,
+    "training": {
+      "optimizer": "AdamW",
+      "learning_rate": 0.001,
+      "weight_decay": 0.0001,
+      "max_epochs": 300,
+      "linear_warmup_epochs": 10,
+      "schedule_after_warmup": "cosine",
+      "minimum_learning_rate": 1e-06,
+      "gradient_norm_clip": 5.0,
+      "classification_head_dropout": 0.3,
+      "mixed_precision": true,
+      "early_stopping_patience_epochs": 40,
+      "checkpoint": "best validation score",
+      "mode": "max",
+      "class_balance": "medical: n / (C * n_c), from training only before any balancing; ScanObjectNN: 1",
+      "batch_size": 8,
+      "select": "AUC",
+      "train_augmentation": {
+        "rotation_degrees": [
+          -10,
+          10
+        ],
+        "isotropic_scale": [
+          0.9,
+          1.1
+        ],
+        "jitter_std": 0.005,
+        "jitter_abs_clip": 0.02,
+        "dropout_max": 0.1
+      },
+      "train_sampler": "shuffle",
+      "loss": "class-balanced focal",
+      "gamma": 2.0,
+      "class_weights": "training_counts"
+    }
+  },
+  "ideas_outcome__ptv3__geometry__stratified": {
+    "status": "experiment_configuration",
+    "task": "ideas_outcome",
+    "method": "ptv3",
+    "kind": "point",
+    "setting": "geometry",
+    "sampling": "stratified",
+    "n_classes": 2,
+    "folds": 5,
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "n_points": 4096,
+    "raw_channels": [
+      "xyz",
+      "normal",
+      "curvature"
+    ],
+    "external_atlas": false,
+    "clinical": [],
+    "model_settings": {
+      "patch_size": 128,
+      "encoder_width": 64
+    },
+    "implementation_options": {
+      "gamma_for_shared_loss": 2.0,
+      "neural_defaults": "See implementation_defaults.json for AdamW, warmup, clipping order, early stopping, sampler and loss conventions"
+    },
+    "requires_verified_assignments": true,
+    "training": {
+      "optimizer": "AdamW",
+      "learning_rate": 0.001,
+      "weight_decay": 0.0001,
+      "max_epochs": 300,
+      "linear_warmup_epochs": 10,
+      "schedule_after_warmup": "cosine",
+      "minimum_learning_rate": 1e-06,
+      "gradient_norm_clip": 5.0,
+      "classification_head_dropout": 0.3,
+      "mixed_precision": true,
+      "early_stopping_patience_epochs": 40,
+      "checkpoint": "best validation score",
+      "mode": "max",
+      "class_balance": "medical: n / (C * n_c), from training only before any balancing; ScanObjectNN: 1",
+      "batch_size": 8,
+      "select": "AUC",
+      "train_augmentation": {
+        "rotation_degrees": [
+          -10,
+          10
+        ],
+        "isotropic_scale": [
+          0.9,
+          1.1
+        ],
+        "jitter_std": 0.005,
+        "jitter_abs_clip": 0.02,
+        "dropout_max": 0.1
+      },
+      "train_sampler": "shuffle",
+      "loss": "class-balanced focal",
+      "gamma": 2.0,
+      "class_weights": "training_counts"
+    }
+  },
+  "ideas_outcome__pointmamba__geometry__stratified": {
+    "status": "experiment_configuration",
+    "task": "ideas_outcome",
+    "method": "pointmamba",
+    "kind": "point",
+    "setting": "geometry",
+    "sampling": "stratified",
+    "n_classes": 2,
+    "folds": 5,
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "n_points": 4096,
+    "raw_channels": [
+      "xyz",
+      "normal",
+      "curvature"
+    ],
+    "external_atlas": false,
+    "clinical": [],
+    "model_settings": {
+      "token_width": 256,
+      "group_size": 32
+    },
+    "implementation_options": {
+      "gamma_for_shared_loss": 2.0,
+      "neural_defaults": "See implementation_defaults.json for AdamW, warmup, clipping order, early stopping, sampler and loss conventions"
+    },
+    "requires_verified_assignments": true,
+    "training": {
+      "optimizer": "AdamW",
+      "learning_rate": 0.001,
+      "weight_decay": 0.0001,
+      "max_epochs": 300,
+      "linear_warmup_epochs": 10,
+      "schedule_after_warmup": "cosine",
+      "minimum_learning_rate": 1e-06,
+      "gradient_norm_clip": 5.0,
+      "classification_head_dropout": 0.3,
+      "mixed_precision": true,
+      "early_stopping_patience_epochs": 40,
+      "checkpoint": "best validation score",
+      "mode": "max",
+      "class_balance": "medical: n / (C * n_c), from training only before any balancing; ScanObjectNN: 1",
+      "batch_size": 8,
+      "select": "AUC",
+      "train_augmentation": {
+        "rotation_degrees": [
+          -10,
+          10
+        ],
+        "isotropic_scale": [
+          0.9,
+          1.1
+        ],
+        "jitter_std": 0.005,
+        "jitter_abs_clip": 0.02,
+        "dropout_max": 0.1
+      },
+      "train_sampler": "shuffle",
+      "loss": "class-balanced focal",
+      "gamma": 2.0,
+      "class_weights": "training_counts"
+    }
+  },
+  "ideas_outcome__spectral_informed_mamba__geometry__stratified": {
+    "status": "experiment_configuration",
+    "task": "ideas_outcome",
+    "method": "spectral_informed_mamba",
+    "kind": "point",
+    "setting": "geometry",
+    "sampling": "stratified",
+    "n_classes": 2,
+    "folds": 5,
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "n_points": 4096,
+    "raw_channels": [
+      "xyz",
+      "normal",
+      "curvature"
+    ],
+    "external_atlas": false,
+    "clinical": [],
+    "model_settings": {
+      "spectral_neighbors": 16,
+      "embedding_width": 128
+    },
+    "implementation_options": {
+      "gamma_for_shared_loss": 2.0,
+      "neural_defaults": "See implementation_defaults.json for AdamW, warmup, clipping order, early stopping, sampler and loss conventions"
+    },
+    "requires_verified_assignments": true,
+    "training": {
+      "optimizer": "AdamW",
+      "learning_rate": 0.001,
+      "weight_decay": 0.0001,
+      "max_epochs": 300,
+      "linear_warmup_epochs": 10,
+      "schedule_after_warmup": "cosine",
+      "minimum_learning_rate": 1e-06,
+      "gradient_norm_clip": 5.0,
+      "classification_head_dropout": 0.3,
+      "mixed_precision": true,
+      "early_stopping_patience_epochs": 40,
+      "checkpoint": "best validation score",
+      "mode": "max",
+      "class_balance": "medical: n / (C * n_c), from training only before any balancing; ScanObjectNN: 1",
+      "batch_size": 8,
+      "select": "AUC",
+      "train_augmentation": {
+        "rotation_degrees": [
+          -10,
+          10
+        ],
+        "isotropic_scale": [
+          0.9,
+          1.1
+        ],
+        "jitter_std": 0.005,
+        "jitter_abs_clip": 0.02,
+        "dropout_max": 0.1
+      },
+      "train_sampler": "shuffle",
+      "loss": "class-balanced focal",
+      "gamma": 2.0,
+      "class_weights": "training_counts"
+    }
+  },
+  "ideas_outcome__pointmil__geometry__stratified": {
+    "status": "experiment_configuration",
+    "task": "ideas_outcome",
+    "method": "pointmil",
+    "kind": "point",
+    "setting": "geometry",
+    "sampling": "stratified",
+    "n_classes": 2,
+    "folds": 5,
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "n_points": 4096,
+    "raw_channels": [
+      "xyz",
+      "normal",
+      "curvature"
+    ],
+    "external_atlas": false,
+    "clinical": [],
+    "model_settings": {
+      "instance_embedding_width": 128,
+      "pooling": "attention"
+    },
+    "implementation_options": {
+      "gamma_for_shared_loss": 2.0,
+      "neural_defaults": "See implementation_defaults.json for AdamW, warmup, clipping order, early stopping, sampler and loss conventions"
+    },
+    "requires_verified_assignments": true,
+    "training": {
+      "optimizer": "AdamW",
+      "learning_rate": 0.001,
+      "weight_decay": 0.0001,
+      "max_epochs": 300,
+      "linear_warmup_epochs": 10,
+      "schedule_after_warmup": "cosine",
+      "minimum_learning_rate": 1e-06,
+      "gradient_norm_clip": 5.0,
+      "classification_head_dropout": 0.3,
+      "mixed_precision": true,
+      "early_stopping_patience_epochs": 40,
+      "checkpoint": "best validation score",
+      "mode": "max",
+      "class_balance": "medical: n / (C * n_c), from training only before any balancing; ScanObjectNN: 1",
+      "batch_size": 8,
+      "select": "AUC",
+      "train_augmentation": {
+        "rotation_degrees": [
+          -10,
+          10
+        ],
+        "isotropic_scale": [
+          0.9,
+          1.1
+        ],
+        "jitter_std": 0.005,
+        "jitter_abs_clip": 0.02,
+        "dropout_max": 0.1
+      },
+      "train_sampler": "shuffle",
+      "loss": "class-balanced focal",
+      "gamma": 2.0,
+      "class_weights": "training_counts"
+    }
+  },
+  "ideas_outcome__gspoint__geometry__stratified": {
+    "status": "experiment_configuration",
+    "task": "ideas_outcome",
+    "method": "gspoint",
+    "kind": "point",
+    "setting": "geometry",
+    "sampling": "stratified",
+    "n_classes": 2,
+    "folds": 5,
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "n_points": 4096,
+    "raw_channels": [
+      "xyz",
+      "normal",
+      "curvature"
+    ],
+    "external_atlas": false,
+    "clinical": [],
+    "model_settings": {
+      "neighbors": 16,
+      "smoothing_strength": 0.3
+    },
+    "implementation_options": {
+      "gamma_for_shared_loss": 2.0,
+      "neural_defaults": "See implementation_defaults.json for AdamW, warmup, clipping order, early stopping, sampler and loss conventions"
+    },
+    "requires_verified_assignments": true,
+    "training": {
+      "optimizer": "AdamW",
+      "learning_rate": 0.001,
+      "weight_decay": 0.0001,
+      "max_epochs": 300,
+      "linear_warmup_epochs": 10,
+      "schedule_after_warmup": "cosine",
+      "minimum_learning_rate": 1e-06,
+      "gradient_norm_clip": 5.0,
+      "classification_head_dropout": 0.3,
+      "mixed_precision": true,
+      "early_stopping_patience_epochs": 40,
+      "checkpoint": "best validation score",
+      "mode": "max",
+      "class_balance": "medical: n / (C * n_c), from training only before any balancing; ScanObjectNN: 1",
+      "batch_size": 8,
+      "select": "AUC",
+      "train_augmentation": {
+        "rotation_degrees": [
+          -10,
+          10
+        ],
+        "isotropic_scale": [
+          0.9,
+          1.1
+        ],
+        "jitter_std": 0.005,
+        "jitter_abs_clip": 0.02,
+        "dropout_max": 0.1
+      },
+      "train_sampler": "shuffle",
+      "loss": "class-balanced focal",
+      "gamma": 2.0,
+      "class_weights": "training_counts"
+    }
+  },
+  "ideas_outcome__eckconv__geometry__stratified": {
+    "status": "experiment_configuration",
+    "task": "ideas_outcome",
+    "method": "eckconv",
+    "kind": "point",
+    "setting": "geometry",
+    "sampling": "stratified",
+    "n_classes": 2,
+    "folds": 5,
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "n_points": 4096,
+    "raw_channels": [
+      "xyz",
+      "normal",
+      "curvature"
+    ],
+    "external_atlas": false,
+    "clinical": [],
+    "model_settings": {
+      "neighbors": 16,
+      "kernel_width": 64
+    },
+    "implementation_options": {
+      "gamma_for_shared_loss": 2.0,
+      "neural_defaults": "See implementation_defaults.json for AdamW, warmup, clipping order, early stopping, sampler and loss conventions"
+    },
+    "requires_verified_assignments": true,
+    "training": {
+      "optimizer": "AdamW",
+      "learning_rate": 0.001,
+      "weight_decay": 0.0001,
+      "max_epochs": 300,
+      "linear_warmup_epochs": 10,
+      "schedule_after_warmup": "cosine",
+      "minimum_learning_rate": 1e-06,
+      "gradient_norm_clip": 5.0,
+      "classification_head_dropout": 0.3,
+      "mixed_precision": true,
+      "early_stopping_patience_epochs": 40,
+      "checkpoint": "best validation score",
+      "mode": "max",
+      "class_balance": "medical: n / (C * n_c), from training only before any balancing; ScanObjectNN: 1",
+      "batch_size": 8,
+      "select": "AUC",
+      "train_augmentation": {
+        "rotation_degrees": [
+          -10,
+          10
+        ],
+        "isotropic_scale": [
+          0.9,
+          1.1
+        ],
+        "jitter_std": 0.005,
+        "jitter_abs_clip": 0.02,
+        "dropout_max": 0.1
+      },
+      "train_sampler": "shuffle",
+      "loss": "class-balanced focal",
+      "gamma": 2.0,
+      "class_weights": "training_counts"
+    }
+  },
+  "ideas_outcome__clinical_mlp__pre__none": {
+    "status": "experiment_configuration",
+    "task": "ideas_outcome",
+    "method": "clinical_mlp",
+    "kind": "clinical",
+    "setting": "pre",
+    "sampling": "none",
+    "n_classes": 2,
+    "folds": 5,
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "n_points": 0,
+    "raw_channels": [],
+    "external_atlas": false,
+    "clinical": [
+      "disease duration at preoperative assessment",
+      "age at preoperative assessment if available",
+      "age at onset",
+      "preoperative seizure frequency",
+      "MRI lesion side",
+      "sex"
+    ],
+    "model_settings": {
+      "hidden_dims": [
+        128,
+        64
+      ],
+      "embedding_dim": 16,
+      "dropout": 0.3
+    },
+    "implementation_options": {
+      "gamma_for_shared_loss": 2.0,
+      "neural_defaults": "See implementation_defaults.json for AdamW, warmup, clipping order, early stopping, sampler and loss conventions"
+    },
+    "requires_verified_assignments": true,
+    "training": {
+      "optimizer": "AdamW",
+      "learning_rate": 0.001,
+      "weight_decay": 0.0001,
+      "max_epochs": 300,
+      "linear_warmup_epochs": 10,
+      "schedule_after_warmup": "cosine",
+      "minimum_learning_rate": 1e-06,
+      "gradient_norm_clip": 5.0,
+      "classification_head_dropout": 0.3,
+      "mixed_precision": true,
+      "early_stopping_patience_epochs": 40,
+      "checkpoint": "best validation score",
+      "mode": "max",
+      "class_balance": "medical: n / (C * n_c), from training only before any balancing; ScanObjectNN: 1",
+      "batch_size": 8,
+      "select": "AUC",
+      "train_augmentation": null,
+      "train_sampler": "shuffle",
+      "loss": "class-balanced focal",
+      "gamma": 2.0,
+      "class_weights": "training_counts"
+    }
+  },
+  "ideas_outcome__clinical_mlp__full__none": {
+    "status": "experiment_configuration",
+    "task": "ideas_outcome",
+    "method": "clinical_mlp",
+    "kind": "clinical",
+    "setting": "full",
+    "sampling": "none",
+    "n_classes": 2,
+    "folds": 5,
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "n_points": 0,
+    "raw_channels": [],
+    "external_atlas": false,
+    "clinical": [
+      "disease duration",
+      "age at surgery",
+      "actual surgical location",
+      "postoperative pathology group",
+      "age at onset",
+      "seizure frequency",
+      "MRI lesion side",
+      "sex"
+    ],
+    "model_settings": {
+      "hidden_dims": [
+        128,
+        64
+      ],
+      "embedding_dim": 16,
+      "dropout": 0.3
+    },
+    "implementation_options": {
+      "gamma_for_shared_loss": 2.0,
+      "neural_defaults": "See implementation_defaults.json for AdamW, warmup, clipping order, early stopping, sampler and loss conventions"
+    },
+    "requires_verified_assignments": true,
+    "training": {
+      "optimizer": "AdamW",
+      "learning_rate": 0.001,
+      "weight_decay": 0.0001,
+      "max_epochs": 300,
+      "linear_warmup_epochs": 10,
+      "schedule_after_warmup": "cosine",
+      "minimum_learning_rate": 1e-06,
+      "gradient_norm_clip": 5.0,
+      "classification_head_dropout": 0.3,
+      "mixed_precision": true,
+      "early_stopping_patience_epochs": 40,
+      "checkpoint": "best validation score",
+      "mode": "max",
+      "class_balance": "medical: n / (C * n_c), from training only before any balancing; ScanObjectNN: 1",
+      "batch_size": 8,
+      "select": "AUC",
+      "train_augmentation": null,
+      "train_sampler": "shuffle",
+      "loss": "class-balanced focal",
+      "gamma": 2.0,
+      "class_weights": "training_counts"
+    }
+  },
+  "ideas_outcome__clinical_xgboost__pre__none": {
+    "status": "experiment_configuration",
+    "task": "ideas_outcome",
+    "method": "clinical_xgboost",
+    "kind": "clinical",
+    "setting": "pre",
+    "sampling": "none",
+    "n_classes": 2,
+    "folds": 5,
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "n_points": 0,
+    "raw_channels": [],
+    "external_atlas": false,
+    "clinical": [
+      "disease duration at preoperative assessment",
+      "age at preoperative assessment if available",
+      "age at onset",
+      "preoperative seizure frequency",
+      "MRI lesion side",
+      "sex"
+    ],
+    "model_settings": {
+      "n_estimators": 400,
+      "max_depth": 3,
+      "learning_rate": 0.03,
+      "subsample": 0.8,
+      "column_sampling_ratio": 0.8,
+      "objective": "binary:logistic"
+    },
+    "implementation_options": {
+      "colsample_bytree": 0.8
+    },
+    "requires_verified_assignments": true,
+    "training": "tree parameters in model_settings; no neural optimizer"
+  },
+  "ideas_outcome__clinical_xgboost__full__none": {
+    "status": "experiment_configuration",
+    "task": "ideas_outcome",
+    "method": "clinical_xgboost",
+    "kind": "clinical",
+    "setting": "full",
+    "sampling": "none",
+    "n_classes": 2,
+    "folds": 5,
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "n_points": 0,
+    "raw_channels": [],
+    "external_atlas": false,
+    "clinical": [
+      "disease duration",
+      "age at surgery",
+      "actual surgical location",
+      "postoperative pathology group",
+      "age at onset",
+      "seizure frequency",
+      "MRI lesion side",
+      "sex"
+    ],
+    "model_settings": {
+      "n_estimators": 400,
+      "max_depth": 3,
+      "learning_rate": 0.03,
+      "subsample": 0.8,
+      "column_sampling_ratio": 0.8,
+      "objective": "binary:logistic"
+    },
+    "implementation_options": {
+      "colsample_bytree": 0.8
+    },
+    "requires_verified_assignments": true,
+    "training": "tree parameters in model_settings; no neural optimizer"
+  },
+  "ideas_outcome__pointnext_late__pre__stratified": {
+    "status": "experiment_configuration",
+    "task": "ideas_outcome",
+    "method": "pointnext_late",
+    "kind": "late_fusion",
+    "setting": "pre",
+    "sampling": "stratified",
+    "n_classes": 2,
+    "folds": 5,
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "n_points": 4096,
+    "raw_channels": [
+      "xyz",
+      "normal",
+      "curvature"
+    ],
+    "external_atlas": true,
+    "clinical": [
+      "disease duration at preoperative assessment",
+      "age at preoperative assessment if available",
+      "age at onset",
+      "preoperative seizure frequency",
+      "MRI lesion side",
+      "sex"
+    ],
+    "model_settings": {
+      "fusion": "late",
+      "shared_anatomical_information": true,
+      "shared_clinical_information": true
+    },
+    "implementation_options": {
+      "reuse_backbone": "pointnext",
+      "backbone_config": {
+        "initial_width": 32,
+        "neighbors": 32
+      },
+      "gamma_for_shared_loss": 2.0,
+      "neural_defaults": "See implementation_defaults.json for AdamW, warmup, clipping order, early stopping, sampler and loss conventions"
+    },
+    "requires_verified_assignments": true,
+    "training": {
+      "optimizer": "AdamW",
+      "learning_rate": 0.001,
+      "weight_decay": 0.0001,
+      "max_epochs": 300,
+      "linear_warmup_epochs": 10,
+      "schedule_after_warmup": "cosine",
+      "minimum_learning_rate": 1e-06,
+      "gradient_norm_clip": 5.0,
+      "classification_head_dropout": 0.3,
+      "mixed_precision": true,
+      "early_stopping_patience_epochs": 40,
+      "checkpoint": "best validation score",
+      "mode": "max",
+      "class_balance": "medical: n / (C * n_c), from training only before any balancing; ScanObjectNN: 1",
+      "batch_size": 8,
+      "select": "AUC",
+      "train_augmentation": {
+        "rotation_degrees": [
+          -10,
+          10
+        ],
+        "isotropic_scale": [
+          0.9,
+          1.1
+        ],
+        "jitter_std": 0.005,
+        "jitter_abs_clip": 0.02,
+        "dropout_max": 0.1
+      },
+      "train_sampler": "shuffle",
+      "loss": "class-balanced focal",
+      "gamma": 2.0,
+      "class_weights": "training_counts"
+    }
+  },
+  "ideas_outcome__pointnext_late__full__stratified": {
+    "status": "experiment_configuration",
+    "task": "ideas_outcome",
+    "method": "pointnext_late",
+    "kind": "late_fusion",
+    "setting": "full",
+    "sampling": "stratified",
+    "n_classes": 2,
+    "folds": 5,
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "n_points": 4096,
+    "raw_channels": [
+      "xyz",
+      "normal",
+      "curvature"
+    ],
+    "external_atlas": true,
+    "clinical": [
+      "disease duration",
+      "age at surgery",
+      "actual surgical location",
+      "postoperative pathology group",
+      "age at onset",
+      "seizure frequency",
+      "MRI lesion side",
+      "sex"
+    ],
+    "model_settings": {
+      "fusion": "late",
+      "shared_anatomical_information": true,
+      "shared_clinical_information": true
+    },
+    "implementation_options": {
+      "reuse_backbone": "pointnext",
+      "backbone_config": {
+        "initial_width": 32,
+        "neighbors": 32
+      },
+      "gamma_for_shared_loss": 2.0,
+      "neural_defaults": "See implementation_defaults.json for AdamW, warmup, clipping order, early stopping, sampler and loss conventions"
+    },
+    "requires_verified_assignments": true,
+    "training": {
+      "optimizer": "AdamW",
+      "learning_rate": 0.001,
+      "weight_decay": 0.0001,
+      "max_epochs": 300,
+      "linear_warmup_epochs": 10,
+      "schedule_after_warmup": "cosine",
+      "minimum_learning_rate": 1e-06,
+      "gradient_norm_clip": 5.0,
+      "classification_head_dropout": 0.3,
+      "mixed_precision": true,
+      "early_stopping_patience_epochs": 40,
+      "checkpoint": "best validation score",
+      "mode": "max",
+      "class_balance": "medical: n / (C * n_c), from training only before any balancing; ScanObjectNN: 1",
+      "batch_size": 8,
+      "select": "AUC",
+      "train_augmentation": {
+        "rotation_degrees": [
+          -10,
+          10
+        ],
+        "isotropic_scale": [
+          0.9,
+          1.1
+        ],
+        "jitter_std": 0.005,
+        "jitter_abs_clip": 0.02,
+        "dropout_max": 0.1
+      },
+      "train_sampler": "shuffle",
+      "loss": "class-balanced focal",
+      "gamma": 2.0,
+      "class_weights": "training_counts"
+    }
+  },
+  "ideas_outcome__ptv3_late__pre__stratified": {
+    "status": "experiment_configuration",
+    "task": "ideas_outcome",
+    "method": "ptv3_late",
+    "kind": "late_fusion",
+    "setting": "pre",
+    "sampling": "stratified",
+    "n_classes": 2,
+    "folds": 5,
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "n_points": 4096,
+    "raw_channels": [
+      "xyz",
+      "normal",
+      "curvature"
+    ],
+    "external_atlas": true,
+    "clinical": [
+      "disease duration at preoperative assessment",
+      "age at preoperative assessment if available",
+      "age at onset",
+      "preoperative seizure frequency",
+      "MRI lesion side",
+      "sex"
+    ],
+    "model_settings": {
+      "fusion": "late",
+      "shared_anatomical_information": true,
+      "shared_clinical_information": true
+    },
+    "implementation_options": {
+      "reuse_backbone": "ptv3",
+      "backbone_config": {
+        "patch_size": 128,
+        "encoder_width": 64
+      },
+      "gamma_for_shared_loss": 2.0,
+      "neural_defaults": "See implementation_defaults.json for AdamW, warmup, clipping order, early stopping, sampler and loss conventions"
+    },
+    "requires_verified_assignments": true,
+    "training": {
+      "optimizer": "AdamW",
+      "learning_rate": 0.001,
+      "weight_decay": 0.0001,
+      "max_epochs": 300,
+      "linear_warmup_epochs": 10,
+      "schedule_after_warmup": "cosine",
+      "minimum_learning_rate": 1e-06,
+      "gradient_norm_clip": 5.0,
+      "classification_head_dropout": 0.3,
+      "mixed_precision": true,
+      "early_stopping_patience_epochs": 40,
+      "checkpoint": "best validation score",
+      "mode": "max",
+      "class_balance": "medical: n / (C * n_c), from training only before any balancing; ScanObjectNN: 1",
+      "batch_size": 8,
+      "select": "AUC",
+      "train_augmentation": {
+        "rotation_degrees": [
+          -10,
+          10
+        ],
+        "isotropic_scale": [
+          0.9,
+          1.1
+        ],
+        "jitter_std": 0.005,
+        "jitter_abs_clip": 0.02,
+        "dropout_max": 0.1
+      },
+      "train_sampler": "shuffle",
+      "loss": "class-balanced focal",
+      "gamma": 2.0,
+      "class_weights": "training_counts"
+    }
+  },
+  "ideas_outcome__ptv3_late__full__stratified": {
+    "status": "experiment_configuration",
+    "task": "ideas_outcome",
+    "method": "ptv3_late",
+    "kind": "late_fusion",
+    "setting": "full",
+    "sampling": "stratified",
+    "n_classes": 2,
+    "folds": 5,
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "n_points": 4096,
+    "raw_channels": [
+      "xyz",
+      "normal",
+      "curvature"
+    ],
+    "external_atlas": true,
+    "clinical": [
+      "disease duration",
+      "age at surgery",
+      "actual surgical location",
+      "postoperative pathology group",
+      "age at onset",
+      "seizure frequency",
+      "MRI lesion side",
+      "sex"
+    ],
+    "model_settings": {
+      "fusion": "late",
+      "shared_anatomical_information": true,
+      "shared_clinical_information": true
+    },
+    "implementation_options": {
+      "reuse_backbone": "ptv3",
+      "backbone_config": {
+        "patch_size": 128,
+        "encoder_width": 64
+      },
+      "gamma_for_shared_loss": 2.0,
+      "neural_defaults": "See implementation_defaults.json for AdamW, warmup, clipping order, early stopping, sampler and loss conventions"
+    },
+    "requires_verified_assignments": true,
+    "training": {
+      "optimizer": "AdamW",
+      "learning_rate": 0.001,
+      "weight_decay": 0.0001,
+      "max_epochs": 300,
+      "linear_warmup_epochs": 10,
+      "schedule_after_warmup": "cosine",
+      "minimum_learning_rate": 1e-06,
+      "gradient_norm_clip": 5.0,
+      "classification_head_dropout": 0.3,
+      "mixed_precision": true,
+      "early_stopping_patience_epochs": 40,
+      "checkpoint": "best validation score",
+      "mode": "max",
+      "class_balance": "medical: n / (C * n_c), from training only before any balancing; ScanObjectNN: 1",
+      "batch_size": 8,
+      "select": "AUC",
+      "train_augmentation": {
+        "rotation_degrees": [
+          -10,
+          10
+        ],
+        "isotropic_scale": [
+          0.9,
+          1.1
+        ],
+        "jitter_std": 0.005,
+        "jitter_abs_clip": 0.02,
+        "dropout_max": 0.1
+      },
+      "train_sampler": "shuffle",
+      "loss": "class-balanced focal",
+      "gamma": 2.0,
+      "class_weights": "training_counts"
+    }
+  },
+  "ideas_outcome__pointmamba_late__pre__stratified": {
+    "status": "experiment_configuration",
+    "task": "ideas_outcome",
+    "method": "pointmamba_late",
+    "kind": "late_fusion",
+    "setting": "pre",
+    "sampling": "stratified",
+    "n_classes": 2,
+    "folds": 5,
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "n_points": 4096,
+    "raw_channels": [
+      "xyz",
+      "normal",
+      "curvature"
+    ],
+    "external_atlas": true,
+    "clinical": [
+      "disease duration at preoperative assessment",
+      "age at preoperative assessment if available",
+      "age at onset",
+      "preoperative seizure frequency",
+      "MRI lesion side",
+      "sex"
+    ],
+    "model_settings": {
+      "fusion": "late",
+      "shared_anatomical_information": true,
+      "shared_clinical_information": true
+    },
+    "implementation_options": {
+      "reuse_backbone": "pointmamba",
+      "backbone_config": {
+        "token_width": 256,
+        "group_size": 32
+      },
+      "gamma_for_shared_loss": 2.0,
+      "neural_defaults": "See implementation_defaults.json for AdamW, warmup, clipping order, early stopping, sampler and loss conventions"
+    },
+    "requires_verified_assignments": true,
+    "training": {
+      "optimizer": "AdamW",
+      "learning_rate": 0.001,
+      "weight_decay": 0.0001,
+      "max_epochs": 300,
+      "linear_warmup_epochs": 10,
+      "schedule_after_warmup": "cosine",
+      "minimum_learning_rate": 1e-06,
+      "gradient_norm_clip": 5.0,
+      "classification_head_dropout": 0.3,
+      "mixed_precision": true,
+      "early_stopping_patience_epochs": 40,
+      "checkpoint": "best validation score",
+      "mode": "max",
+      "class_balance": "medical: n / (C * n_c), from training only before any balancing; ScanObjectNN: 1",
+      "batch_size": 8,
+      "select": "AUC",
+      "train_augmentation": {
+        "rotation_degrees": [
+          -10,
+          10
+        ],
+        "isotropic_scale": [
+          0.9,
+          1.1
+        ],
+        "jitter_std": 0.005,
+        "jitter_abs_clip": 0.02,
+        "dropout_max": 0.1
+      },
+      "train_sampler": "shuffle",
+      "loss": "class-balanced focal",
+      "gamma": 2.0,
+      "class_weights": "training_counts"
+    }
+  },
+  "ideas_outcome__pointmamba_late__full__stratified": {
+    "status": "experiment_configuration",
+    "task": "ideas_outcome",
+    "method": "pointmamba_late",
+    "kind": "late_fusion",
+    "setting": "full",
+    "sampling": "stratified",
+    "n_classes": 2,
+    "folds": 5,
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "n_points": 4096,
+    "raw_channels": [
+      "xyz",
+      "normal",
+      "curvature"
+    ],
+    "external_atlas": true,
+    "clinical": [
+      "disease duration",
+      "age at surgery",
+      "actual surgical location",
+      "postoperative pathology group",
+      "age at onset",
+      "seizure frequency",
+      "MRI lesion side",
+      "sex"
+    ],
+    "model_settings": {
+      "fusion": "late",
+      "shared_anatomical_information": true,
+      "shared_clinical_information": true
+    },
+    "implementation_options": {
+      "reuse_backbone": "pointmamba",
+      "backbone_config": {
+        "token_width": 256,
+        "group_size": 32
+      },
+      "gamma_for_shared_loss": 2.0,
+      "neural_defaults": "See implementation_defaults.json for AdamW, warmup, clipping order, early stopping, sampler and loss conventions"
+    },
+    "requires_verified_assignments": true,
+    "training": {
+      "optimizer": "AdamW",
+      "learning_rate": 0.001,
+      "weight_decay": 0.0001,
+      "max_epochs": 300,
+      "linear_warmup_epochs": 10,
+      "schedule_after_warmup": "cosine",
+      "minimum_learning_rate": 1e-06,
+      "gradient_norm_clip": 5.0,
+      "classification_head_dropout": 0.3,
+      "mixed_precision": true,
+      "early_stopping_patience_epochs": 40,
+      "checkpoint": "best validation score",
+      "mode": "max",
+      "class_balance": "medical: n / (C * n_c), from training only before any balancing; ScanObjectNN: 1",
+      "batch_size": 8,
+      "select": "AUC",
+      "train_augmentation": {
+        "rotation_degrees": [
+          -10,
+          10
+        ],
+        "isotropic_scale": [
+          0.9,
+          1.1
+        ],
+        "jitter_std": 0.005,
+        "jitter_abs_clip": 0.02,
+        "dropout_max": 0.1
+      },
+      "train_sampler": "shuffle",
+      "loss": "class-balanced focal",
+      "gamma": 2.0,
+      "class_weights": "training_counts"
+    }
+  },
+  "ideas_outcome__gspoint_late__pre__stratified": {
+    "status": "experiment_configuration",
+    "task": "ideas_outcome",
+    "method": "gspoint_late",
+    "kind": "late_fusion",
+    "setting": "pre",
+    "sampling": "stratified",
+    "n_classes": 2,
+    "folds": 5,
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "n_points": 4096,
+    "raw_channels": [
+      "xyz",
+      "normal",
+      "curvature"
+    ],
+    "external_atlas": true,
+    "clinical": [
+      "disease duration at preoperative assessment",
+      "age at preoperative assessment if available",
+      "age at onset",
+      "preoperative seizure frequency",
+      "MRI lesion side",
+      "sex"
+    ],
+    "model_settings": {
+      "fusion": "late",
+      "shared_anatomical_information": true,
+      "shared_clinical_information": true
+    },
+    "implementation_options": {
+      "reuse_backbone": "gspoint",
+      "backbone_config": {
+        "neighbors": 16,
+        "smoothing_strength": 0.3
+      },
+      "gamma_for_shared_loss": 2.0,
+      "neural_defaults": "See implementation_defaults.json for AdamW, warmup, clipping order, early stopping, sampler and loss conventions"
+    },
+    "requires_verified_assignments": true,
+    "training": {
+      "optimizer": "AdamW",
+      "learning_rate": 0.001,
+      "weight_decay": 0.0001,
+      "max_epochs": 300,
+      "linear_warmup_epochs": 10,
+      "schedule_after_warmup": "cosine",
+      "minimum_learning_rate": 1e-06,
+      "gradient_norm_clip": 5.0,
+      "classification_head_dropout": 0.3,
+      "mixed_precision": true,
+      "early_stopping_patience_epochs": 40,
+      "checkpoint": "best validation score",
+      "mode": "max",
+      "class_balance": "medical: n / (C * n_c), from training only before any balancing; ScanObjectNN: 1",
+      "batch_size": 8,
+      "select": "AUC",
+      "train_augmentation": {
+        "rotation_degrees": [
+          -10,
+          10
+        ],
+        "isotropic_scale": [
+          0.9,
+          1.1
+        ],
+        "jitter_std": 0.005,
+        "jitter_abs_clip": 0.02,
+        "dropout_max": 0.1
+      },
+      "train_sampler": "shuffle",
+      "loss": "class-balanced focal",
+      "gamma": 2.0,
+      "class_weights": "training_counts"
+    }
+  },
+  "ideas_outcome__gspoint_late__full__stratified": {
+    "status": "experiment_configuration",
+    "task": "ideas_outcome",
+    "method": "gspoint_late",
+    "kind": "late_fusion",
+    "setting": "full",
+    "sampling": "stratified",
+    "n_classes": 2,
+    "folds": 5,
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "n_points": 4096,
+    "raw_channels": [
+      "xyz",
+      "normal",
+      "curvature"
+    ],
+    "external_atlas": true,
+    "clinical": [
+      "disease duration",
+      "age at surgery",
+      "actual surgical location",
+      "postoperative pathology group",
+      "age at onset",
+      "seizure frequency",
+      "MRI lesion side",
+      "sex"
+    ],
+    "model_settings": {
+      "fusion": "late",
+      "shared_anatomical_information": true,
+      "shared_clinical_information": true
+    },
+    "implementation_options": {
+      "reuse_backbone": "gspoint",
+      "backbone_config": {
+        "neighbors": 16,
+        "smoothing_strength": 0.3
+      },
+      "gamma_for_shared_loss": 2.0,
+      "neural_defaults": "See implementation_defaults.json for AdamW, warmup, clipping order, early stopping, sampler and loss conventions"
+    },
+    "requires_verified_assignments": true,
+    "training": {
+      "optimizer": "AdamW",
+      "learning_rate": 0.001,
+      "weight_decay": 0.0001,
+      "max_epochs": 300,
+      "linear_warmup_epochs": 10,
+      "schedule_after_warmup": "cosine",
+      "minimum_learning_rate": 1e-06,
+      "gradient_norm_clip": 5.0,
+      "classification_head_dropout": 0.3,
+      "mixed_precision": true,
+      "early_stopping_patience_epochs": 40,
+      "checkpoint": "best validation score",
+      "mode": "max",
+      "class_balance": "medical: n / (C * n_c), from training only before any balancing; ScanObjectNN: 1",
+      "batch_size": 8,
+      "select": "AUC",
+      "train_augmentation": {
+        "rotation_degrees": [
+          -10,
+          10
+        ],
+        "isotropic_scale": [
+          0.9,
+          1.1
+        ],
+        "jitter_std": 0.005,
+        "jitter_abs_clip": 0.02,
+        "dropout_max": 0.1
+      },
+      "train_sampler": "shuffle",
+      "loss": "class-balanced focal",
+      "gamma": 2.0,
+      "class_weights": "training_counts"
+    }
+  },
+  "ideas_outcome__eckconv_late__pre__stratified": {
+    "status": "experiment_configuration",
+    "task": "ideas_outcome",
+    "method": "eckconv_late",
+    "kind": "late_fusion",
+    "setting": "pre",
+    "sampling": "stratified",
+    "n_classes": 2,
+    "folds": 5,
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "n_points": 4096,
+    "raw_channels": [
+      "xyz",
+      "normal",
+      "curvature"
+    ],
+    "external_atlas": true,
+    "clinical": [
+      "disease duration at preoperative assessment",
+      "age at preoperative assessment if available",
+      "age at onset",
+      "preoperative seizure frequency",
+      "MRI lesion side",
+      "sex"
+    ],
+    "model_settings": {
+      "fusion": "late",
+      "shared_anatomical_information": true,
+      "shared_clinical_information": true
+    },
+    "implementation_options": {
+      "reuse_backbone": "eckconv",
+      "backbone_config": {
+        "neighbors": 16,
+        "kernel_width": 64
+      },
+      "gamma_for_shared_loss": 2.0,
+      "neural_defaults": "See implementation_defaults.json for AdamW, warmup, clipping order, early stopping, sampler and loss conventions"
+    },
+    "requires_verified_assignments": true,
+    "training": {
+      "optimizer": "AdamW",
+      "learning_rate": 0.001,
+      "weight_decay": 0.0001,
+      "max_epochs": 300,
+      "linear_warmup_epochs": 10,
+      "schedule_after_warmup": "cosine",
+      "minimum_learning_rate": 1e-06,
+      "gradient_norm_clip": 5.0,
+      "classification_head_dropout": 0.3,
+      "mixed_precision": true,
+      "early_stopping_patience_epochs": 40,
+      "checkpoint": "best validation score",
+      "mode": "max",
+      "class_balance": "medical: n / (C * n_c), from training only before any balancing; ScanObjectNN: 1",
+      "batch_size": 8,
+      "select": "AUC",
+      "train_augmentation": {
+        "rotation_degrees": [
+          -10,
+          10
+        ],
+        "isotropic_scale": [
+          0.9,
+          1.1
+        ],
+        "jitter_std": 0.005,
+        "jitter_abs_clip": 0.02,
+        "dropout_max": 0.1
+      },
+      "train_sampler": "shuffle",
+      "loss": "class-balanced focal",
+      "gamma": 2.0,
+      "class_weights": "training_counts"
+    }
+  },
+  "ideas_outcome__eckconv_late__full__stratified": {
+    "status": "experiment_configuration",
+    "task": "ideas_outcome",
+    "method": "eckconv_late",
+    "kind": "late_fusion",
+    "setting": "full",
+    "sampling": "stratified",
+    "n_classes": 2,
+    "folds": 5,
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "n_points": 4096,
+    "raw_channels": [
+      "xyz",
+      "normal",
+      "curvature"
+    ],
+    "external_atlas": true,
+    "clinical": [
+      "disease duration",
+      "age at surgery",
+      "actual surgical location",
+      "postoperative pathology group",
+      "age at onset",
+      "seizure frequency",
+      "MRI lesion side",
+      "sex"
+    ],
+    "model_settings": {
+      "fusion": "late",
+      "shared_anatomical_information": true,
+      "shared_clinical_information": true
+    },
+    "implementation_options": {
+      "reuse_backbone": "eckconv",
+      "backbone_config": {
+        "neighbors": 16,
+        "kernel_width": 64
+      },
+      "gamma_for_shared_loss": 2.0,
+      "neural_defaults": "See implementation_defaults.json for AdamW, warmup, clipping order, early stopping, sampler and loss conventions"
+    },
+    "requires_verified_assignments": true,
+    "training": {
+      "optimizer": "AdamW",
+      "learning_rate": 0.001,
+      "weight_decay": 0.0001,
+      "max_epochs": 300,
+      "linear_warmup_epochs": 10,
+      "schedule_after_warmup": "cosine",
+      "minimum_learning_rate": 1e-06,
+      "gradient_norm_clip": 5.0,
+      "classification_head_dropout": 0.3,
+      "mixed_precision": true,
+      "early_stopping_patience_epochs": 40,
+      "checkpoint": "best validation score",
+      "mode": "max",
+      "class_balance": "medical: n / (C * n_c), from training only before any balancing; ScanObjectNN: 1",
+      "batch_size": 8,
+      "select": "AUC",
+      "train_augmentation": {
+        "rotation_degrees": [
+          -10,
+          10
+        ],
+        "isotropic_scale": [
+          0.9,
+          1.1
+        ],
+        "jitter_std": 0.005,
+        "jitter_abs_clip": 0.02,
+        "dropout_max": 0.1
+      },
+      "train_sampler": "shuffle",
+      "loss": "class-balanced focal",
+      "gamma": 2.0,
+      "class_weights": "training_counts"
+    }
+  },
+  "ideas_outcome__prism_g__geometry__fps": {
+    "status": "experiment_configuration",
+    "task": "ideas_outcome",
+    "method": "prism_g",
+    "kind": "prism",
+    "setting": "geometry",
+    "sampling": "fps",
+    "n_classes": 2,
+    "folds": 5,
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "n_points": 4096,
+    "raw_channels": [
+      "xyz",
+      "normal",
+      "curvature"
+    ],
+    "external_atlas": false,
+    "clinical": [],
+    "model_settings": {
+      "hidden_dim": 128,
+      "point_k": 16,
+      "latent_regions": 32,
+      "interaction_stages": 2,
+      "hybrid_distance": {
+        "alpha_p": 1.0,
+        "alpha_n": 0.5,
+        "alpha_kappa": 0.5,
+        "alpha_h": 0.1
+      },
+      "temperature": 0.5,
+      "eta_s": 1.0,
+      "sigma_R": 0.2,
+      "normalization": "row sparsemax",
+      "lambda_bal": 1.0,
+      "lambda_order": [
+        "aux",
+        "pri",
+        "assign",
+        "graph",
+        "smooth",
+        "evi",
+        "pred"
+      ],
+      "external_prior": false,
+      "beta": 0.0,
+      "alpha_pri": 0.0,
+      "lambda": [
+        0.2,
+        0,
+        0.01,
+        0.01,
+        0.01,
+        0.1,
+        0.1
+      ]
+    },
+    "implementation_options": {
+      "alpha_geo": 1.0,
+      "alpha_feat": 1.0,
+      "neural_defaults": "See implementation_defaults.json for AdamW, warmup, clipping order, early stopping, sampler and loss conventions"
+    },
+    "requires_verified_assignments": true,
+    "training": {
+      "optimizer": "AdamW",
+      "learning_rate": 0.001,
+      "weight_decay": 0.0001,
+      "max_epochs": 300,
+      "linear_warmup_epochs": 10,
+      "schedule_after_warmup": "cosine",
+      "minimum_learning_rate": 1e-06,
+      "gradient_norm_clip": 5.0,
+      "classification_head_dropout": 0.3,
+      "mixed_precision": true,
+      "early_stopping_patience_epochs": 40,
+      "checkpoint": "best validation score",
+      "mode": "max",
+      "class_balance": "medical: n / (C * n_c), from training only before any balancing; ScanObjectNN: 1",
+      "batch_size": 8,
+      "select": "AUC",
+      "train_augmentation": {
+        "rotation_degrees": [
+          -10,
+          10
+        ],
+        "isotropic_scale": [
+          0.9,
+          1.1
+        ],
+        "jitter_std": 0.005,
+        "jitter_abs_clip": 0.02,
+        "dropout_max": 0.1
+      },
+      "train_sampler": "shuffle",
+      "loss": "class-balanced focal",
+      "gamma": 2.0,
+      "class_weights": "training_counts"
+    }
+  },
+  "ideas_outcome__gspoint__geometry__fps": {
+    "status": "experiment_configuration",
+    "task": "ideas_outcome",
+    "method": "gspoint",
+    "kind": "point",
+    "setting": "geometry",
+    "sampling": "fps",
+    "n_classes": 2,
+    "folds": 5,
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "n_points": 4096,
+    "raw_channels": [
+      "xyz",
+      "normal",
+      "curvature"
+    ],
+    "external_atlas": false,
+    "clinical": [],
+    "model_settings": {
+      "neighbors": 16,
+      "smoothing_strength": 0.3
+    },
+    "implementation_options": {
+      "gamma_for_shared_loss": 2.0,
+      "neural_defaults": "See implementation_defaults.json for AdamW, warmup, clipping order, early stopping, sampler and loss conventions"
+    },
+    "requires_verified_assignments": true,
+    "training": {
+      "optimizer": "AdamW",
+      "learning_rate": 0.001,
+      "weight_decay": 0.0001,
+      "max_epochs": 300,
+      "linear_warmup_epochs": 10,
+      "schedule_after_warmup": "cosine",
+      "minimum_learning_rate": 1e-06,
+      "gradient_norm_clip": 5.0,
+      "classification_head_dropout": 0.3,
+      "mixed_precision": true,
+      "early_stopping_patience_epochs": 40,
+      "checkpoint": "best validation score",
+      "mode": "max",
+      "class_balance": "medical: n / (C * n_c), from training only before any balancing; ScanObjectNN: 1",
+      "batch_size": 8,
+      "select": "AUC",
+      "train_augmentation": {
+        "rotation_degrees": [
+          -10,
+          10
+        ],
+        "isotropic_scale": [
+          0.9,
+          1.1
+        ],
+        "jitter_std": 0.005,
+        "jitter_abs_clip": 0.02,
+        "dropout_max": 0.1
+      },
+      "train_sampler": "shuffle",
+      "loss": "class-balanced focal",
+      "gamma": 2.0,
+      "class_weights": "training_counts"
+    }
+  },
+  "ideas_outcome__prism_g__geometry__uniform": {
+    "status": "experiment_configuration",
+    "task": "ideas_outcome",
+    "method": "prism_g",
+    "kind": "prism",
+    "setting": "geometry",
+    "sampling": "uniform",
+    "n_classes": 2,
+    "folds": 5,
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "n_points": 4096,
+    "raw_channels": [
+      "xyz",
+      "normal",
+      "curvature"
+    ],
+    "external_atlas": false,
+    "clinical": [],
+    "model_settings": {
+      "hidden_dim": 128,
+      "point_k": 16,
+      "latent_regions": 32,
+      "interaction_stages": 2,
+      "hybrid_distance": {
+        "alpha_p": 1.0,
+        "alpha_n": 0.5,
+        "alpha_kappa": 0.5,
+        "alpha_h": 0.1
+      },
+      "temperature": 0.5,
+      "eta_s": 1.0,
+      "sigma_R": 0.2,
+      "normalization": "row sparsemax",
+      "lambda_bal": 1.0,
+      "lambda_order": [
+        "aux",
+        "pri",
+        "assign",
+        "graph",
+        "smooth",
+        "evi",
+        "pred"
+      ],
+      "external_prior": false,
+      "beta": 0.0,
+      "alpha_pri": 0.0,
+      "lambda": [
+        0.2,
+        0,
+        0.01,
+        0.01,
+        0.01,
+        0.1,
+        0.1
+      ]
+    },
+    "implementation_options": {
+      "alpha_geo": 1.0,
+      "alpha_feat": 1.0,
+      "neural_defaults": "See implementation_defaults.json for AdamW, warmup, clipping order, early stopping, sampler and loss conventions"
+    },
+    "requires_verified_assignments": true,
+    "training": {
+      "optimizer": "AdamW",
+      "learning_rate": 0.001,
+      "weight_decay": 0.0001,
+      "max_epochs": 300,
+      "linear_warmup_epochs": 10,
+      "schedule_after_warmup": "cosine",
+      "minimum_learning_rate": 1e-06,
+      "gradient_norm_clip": 5.0,
+      "classification_head_dropout": 0.3,
+      "mixed_precision": true,
+      "early_stopping_patience_epochs": 40,
+      "checkpoint": "best validation score",
+      "mode": "max",
+      "class_balance": "medical: n / (C * n_c), from training only before any balancing; ScanObjectNN: 1",
+      "batch_size": 8,
+      "select": "AUC",
+      "train_augmentation": {
+        "rotation_degrees": [
+          -10,
+          10
+        ],
+        "isotropic_scale": [
+          0.9,
+          1.1
+        ],
+        "jitter_std": 0.005,
+        "jitter_abs_clip": 0.02,
+        "dropout_max": 0.1
+      },
+      "train_sampler": "shuffle",
+      "loss": "class-balanced focal",
+      "gamma": 2.0,
+      "class_weights": "training_counts"
+    }
+  },
+  "ideas_outcome__gspoint__geometry__uniform": {
+    "status": "experiment_configuration",
+    "task": "ideas_outcome",
+    "method": "gspoint",
+    "kind": "point",
+    "setting": "geometry",
+    "sampling": "uniform",
+    "n_classes": 2,
+    "folds": 5,
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "n_points": 4096,
+    "raw_channels": [
+      "xyz",
+      "normal",
+      "curvature"
+    ],
+    "external_atlas": false,
+    "clinical": [],
+    "model_settings": {
+      "neighbors": 16,
+      "smoothing_strength": 0.3
+    },
+    "implementation_options": {
+      "gamma_for_shared_loss": 2.0,
+      "neural_defaults": "See implementation_defaults.json for AdamW, warmup, clipping order, early stopping, sampler and loss conventions"
+    },
+    "requires_verified_assignments": true,
+    "training": {
+      "optimizer": "AdamW",
+      "learning_rate": 0.001,
+      "weight_decay": 0.0001,
+      "max_epochs": 300,
+      "linear_warmup_epochs": 10,
+      "schedule_after_warmup": "cosine",
+      "minimum_learning_rate": 1e-06,
+      "gradient_norm_clip": 5.0,
+      "classification_head_dropout": 0.3,
+      "mixed_precision": true,
+      "early_stopping_patience_epochs": 40,
+      "checkpoint": "best validation score",
+      "mode": "max",
+      "class_balance": "medical: n / (C * n_c), from training only before any balancing; ScanObjectNN: 1",
+      "batch_size": 8,
+      "select": "AUC",
+      "train_augmentation": {
+        "rotation_degrees": [
+          -10,
+          10
+        ],
+        "isotropic_scale": [
+          0.9,
+          1.1
+        ],
+        "jitter_std": 0.005,
+        "jitter_abs_clip": 0.02,
+        "dropout_max": 0.1
+      },
+      "train_sampler": "shuffle",
+      "loss": "class-balanced focal",
+      "gamma": 2.0,
+      "class_weights": "training_counts"
+    }
+  },
+  "ideas_patient_control__prism_g__geometry__stratified": {
+    "status": "experiment_configuration",
+    "task": "ideas_patient_control",
+    "method": "prism_g",
+    "kind": "prism",
+    "setting": "geometry",
+    "sampling": "stratified",
+    "n_classes": 2,
+    "folds": 5,
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "n_points": 4096,
+    "raw_channels": [
+      "xyz",
+      "normal",
+      "curvature"
+    ],
+    "external_atlas": false,
+    "clinical": [],
+    "model_settings": {
+      "hidden_dim": 128,
+      "point_k": 16,
+      "latent_regions": 32,
+      "interaction_stages": 2,
+      "hybrid_distance": {
+        "alpha_p": 1.0,
+        "alpha_n": 0.5,
+        "alpha_kappa": 0.5,
+        "alpha_h": 0.1
+      },
+      "temperature": 0.5,
+      "eta_s": 1.0,
+      "sigma_R": 0.2,
+      "normalization": "row sparsemax",
+      "lambda_bal": 1.0,
+      "lambda_order": [
+        "aux",
+        "pri",
+        "assign",
+        "graph",
+        "smooth",
+        "evi",
+        "pred"
+      ],
+      "external_prior": false,
+      "beta": 0.0,
+      "alpha_pri": 0.0,
+      "lambda": [
+        0.2,
+        0,
+        0.01,
+        0.01,
+        0.01,
+        0.1,
+        0.1
+      ]
+    },
+    "implementation_options": {
+      "alpha_geo": 1.0,
+      "alpha_feat": 1.0,
+      "neural_defaults": "See implementation_defaults.json for AdamW, warmup, clipping order, early stopping, sampler and loss conventions"
+    },
+    "requires_verified_assignments": true,
+    "training": {
+      "optimizer": "AdamW",
+      "learning_rate": 0.001,
+      "weight_decay": 0.0001,
+      "max_epochs": 300,
+      "linear_warmup_epochs": 10,
+      "schedule_after_warmup": "cosine",
+      "minimum_learning_rate": 1e-06,
+      "gradient_norm_clip": 5.0,
+      "classification_head_dropout": 0.3,
+      "mixed_precision": true,
+      "early_stopping_patience_epochs": 40,
+      "checkpoint": "best validation score",
+      "mode": "max",
+      "class_balance": "medical: n / (C * n_c), from training only before any balancing; ScanObjectNN: 1",
+      "batch_size": 8,
+      "select": "AUC",
+      "train_augmentation": {
+        "rotation_degrees": [
+          -10,
+          10
+        ],
+        "isotropic_scale": [
+          0.9,
+          1.1
+        ],
+        "jitter_std": 0.005,
+        "jitter_abs_clip": 0.02,
+        "dropout_max": 0.1
+      },
+      "train_sampler": "shuffle",
+      "loss": "class-balanced focal",
+      "gamma": 2.0,
+      "class_weights": "training_counts"
+    }
+  },
+  "ideas_patient_control__dgcnn__geometry__stratified": {
+    "status": "experiment_configuration",
+    "task": "ideas_patient_control",
+    "method": "dgcnn",
+    "kind": "point",
+    "setting": "geometry",
+    "sampling": "stratified",
+    "n_classes": 2,
+    "folds": 5,
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "n_points": 4096,
+    "raw_channels": [
+      "xyz",
+      "normal",
+      "curvature"
+    ],
+    "external_atlas": false,
+    "clinical": [],
+    "model_settings": {
+      "k": 20,
+      "embedding_dim": 1024
+    },
+    "implementation_options": {
+      "gamma_for_shared_loss": 2.0,
+      "neural_defaults": "See implementation_defaults.json for AdamW, warmup, clipping order, early stopping, sampler and loss conventions"
+    },
+    "requires_verified_assignments": true,
+    "training": {
+      "optimizer": "AdamW",
+      "learning_rate": 0.001,
+      "weight_decay": 0.0001,
+      "max_epochs": 300,
+      "linear_warmup_epochs": 10,
+      "schedule_after_warmup": "cosine",
+      "minimum_learning_rate": 1e-06,
+      "gradient_norm_clip": 5.0,
+      "classification_head_dropout": 0.3,
+      "mixed_precision": true,
+      "early_stopping_patience_epochs": 40,
+      "checkpoint": "best validation score",
+      "mode": "max",
+      "class_balance": "medical: n / (C * n_c), from training only before any balancing; ScanObjectNN: 1",
+      "batch_size": 8,
+      "select": "AUC",
+      "train_augmentation": {
+        "rotation_degrees": [
+          -10,
+          10
+        ],
+        "isotropic_scale": [
+          0.9,
+          1.1
+        ],
+        "jitter_std": 0.005,
+        "jitter_abs_clip": 0.02,
+        "dropout_max": 0.1
+      },
+      "train_sampler": "shuffle",
+      "loss": "class-balanced focal",
+      "gamma": 2.0,
+      "class_weights": "training_counts"
+    }
+  },
+  "ideas_patient_control__point_transformer__geometry__stratified": {
+    "status": "experiment_configuration",
+    "task": "ideas_patient_control",
+    "method": "point_transformer",
+    "kind": "point",
+    "setting": "geometry",
+    "sampling": "stratified",
+    "n_classes": 2,
+    "folds": 5,
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "n_points": 4096,
+    "raw_channels": [
+      "xyz",
+      "normal",
+      "curvature"
+    ],
+    "external_atlas": false,
+    "clinical": [],
+    "model_settings": {
+      "neighbors": 16,
+      "feature_width": 64
+    },
+    "implementation_options": {
+      "gamma_for_shared_loss": 2.0,
+      "neural_defaults": "See implementation_defaults.json for AdamW, warmup, clipping order, early stopping, sampler and loss conventions"
+    },
+    "requires_verified_assignments": true,
+    "training": {
+      "optimizer": "AdamW",
+      "learning_rate": 0.001,
+      "weight_decay": 0.0001,
+      "max_epochs": 300,
+      "linear_warmup_epochs": 10,
+      "schedule_after_warmup": "cosine",
+      "minimum_learning_rate": 1e-06,
+      "gradient_norm_clip": 5.0,
+      "classification_head_dropout": 0.3,
+      "mixed_precision": true,
+      "early_stopping_patience_epochs": 40,
+      "checkpoint": "best validation score",
+      "mode": "max",
+      "class_balance": "medical: n / (C * n_c), from training only before any balancing; ScanObjectNN: 1",
+      "batch_size": 8,
+      "select": "AUC",
+      "train_augmentation": {
+        "rotation_degrees": [
+          -10,
+          10
+        ],
+        "isotropic_scale": [
+          0.9,
+          1.1
+        ],
+        "jitter_std": 0.005,
+        "jitter_abs_clip": 0.02,
+        "dropout_max": 0.1
+      },
+      "train_sampler": "shuffle",
+      "loss": "class-balanced focal",
+      "gamma": 2.0,
+      "class_weights": "training_counts"
+    }
+  },
+  "ideas_patient_control__pointmlp__geometry__stratified": {
+    "status": "experiment_configuration",
+    "task": "ideas_patient_control",
+    "method": "pointmlp",
+    "kind": "point",
+    "setting": "geometry",
+    "sampling": "stratified",
+    "n_classes": 2,
+    "folds": 5,
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "n_points": 4096,
+    "raw_channels": [
+      "xyz",
+      "normal",
+      "curvature"
+    ],
+    "external_atlas": false,
+    "clinical": [],
+    "model_settings": {
+      "embedding_dim": 64,
+      "neighbors": 24
+    },
+    "implementation_options": {
+      "gamma_for_shared_loss": 2.0,
+      "neural_defaults": "See implementation_defaults.json for AdamW, warmup, clipping order, early stopping, sampler and loss conventions"
+    },
+    "requires_verified_assignments": true,
+    "training": {
+      "optimizer": "AdamW",
+      "learning_rate": 0.001,
+      "weight_decay": 0.0001,
+      "max_epochs": 300,
+      "linear_warmup_epochs": 10,
+      "schedule_after_warmup": "cosine",
+      "minimum_learning_rate": 1e-06,
+      "gradient_norm_clip": 5.0,
+      "classification_head_dropout": 0.3,
+      "mixed_precision": true,
+      "early_stopping_patience_epochs": 40,
+      "checkpoint": "best validation score",
+      "mode": "max",
+      "class_balance": "medical: n / (C * n_c), from training only before any balancing; ScanObjectNN: 1",
+      "batch_size": 8,
+      "select": "AUC",
+      "train_augmentation": {
+        "rotation_degrees": [
+          -10,
+          10
+        ],
+        "isotropic_scale": [
+          0.9,
+          1.1
+        ],
+        "jitter_std": 0.005,
+        "jitter_abs_clip": 0.02,
+        "dropout_max": 0.1
+      },
+      "train_sampler": "shuffle",
+      "loss": "class-balanced focal",
+      "gamma": 2.0,
+      "class_weights": "training_counts"
+    }
+  },
+  "ideas_patient_control__pointnext__geometry__stratified": {
+    "status": "experiment_configuration",
+    "task": "ideas_patient_control",
+    "method": "pointnext",
+    "kind": "point",
+    "setting": "geometry",
+    "sampling": "stratified",
+    "n_classes": 2,
+    "folds": 5,
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "n_points": 4096,
+    "raw_channels": [
+      "xyz",
+      "normal",
+      "curvature"
+    ],
+    "external_atlas": false,
+    "clinical": [],
+    "model_settings": {
+      "initial_width": 32,
+      "neighbors": 32
+    },
+    "implementation_options": {
+      "gamma_for_shared_loss": 2.0,
+      "neural_defaults": "See implementation_defaults.json for AdamW, warmup, clipping order, early stopping, sampler and loss conventions"
+    },
+    "requires_verified_assignments": true,
+    "training": {
+      "optimizer": "AdamW",
+      "learning_rate": 0.001,
+      "weight_decay": 0.0001,
+      "max_epochs": 300,
+      "linear_warmup_epochs": 10,
+      "schedule_after_warmup": "cosine",
+      "minimum_learning_rate": 1e-06,
+      "gradient_norm_clip": 5.0,
+      "classification_head_dropout": 0.3,
+      "mixed_precision": true,
+      "early_stopping_patience_epochs": 40,
+      "checkpoint": "best validation score",
+      "mode": "max",
+      "class_balance": "medical: n / (C * n_c), from training only before any balancing; ScanObjectNN: 1",
+      "batch_size": 8,
+      "select": "AUC",
+      "train_augmentation": {
+        "rotation_degrees": [
+          -10,
+          10
+        ],
+        "isotropic_scale": [
+          0.9,
+          1.1
+        ],
+        "jitter_std": 0.005,
+        "jitter_abs_clip": 0.02,
+        "dropout_max": 0.1
+      },
+      "train_sampler": "shuffle",
+      "loss": "class-balanced focal",
+      "gamma": 2.0,
+      "class_weights": "training_counts"
+    }
+  },
+  "ideas_patient_control__repsurf__geometry__stratified": {
+    "status": "experiment_configuration",
+    "task": "ideas_patient_control",
+    "method": "repsurf",
+    "kind": "point",
+    "setting": "geometry",
+    "sampling": "stratified",
+    "n_classes": 2,
+    "folds": 5,
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "n_points": 4096,
+    "raw_channels": [
+      "xyz",
+      "normal",
+      "curvature"
+    ],
+    "external_atlas": false,
+    "clinical": [],
+    "model_settings": {
+      "neighbors": 8,
+      "surface_representation": "umbrella"
+    },
+    "implementation_options": {
+      "gamma_for_shared_loss": 2.0,
+      "neural_defaults": "See implementation_defaults.json for AdamW, warmup, clipping order, early stopping, sampler and loss conventions"
+    },
+    "requires_verified_assignments": true,
+    "training": {
+      "optimizer": "AdamW",
+      "learning_rate": 0.001,
+      "weight_decay": 0.0001,
+      "max_epochs": 300,
+      "linear_warmup_epochs": 10,
+      "schedule_after_warmup": "cosine",
+      "minimum_learning_rate": 1e-06,
+      "gradient_norm_clip": 5.0,
+      "classification_head_dropout": 0.3,
+      "mixed_precision": true,
+      "early_stopping_patience_epochs": 40,
+      "checkpoint": "best validation score",
+      "mode": "max",
+      "class_balance": "medical: n / (C * n_c), from training only before any balancing; ScanObjectNN: 1",
+      "batch_size": 8,
+      "select": "AUC",
+      "train_augmentation": {
+        "rotation_degrees": [
+          -10,
+          10
+        ],
+        "isotropic_scale": [
+          0.9,
+          1.1
+        ],
+        "jitter_std": 0.005,
+        "jitter_abs_clip": 0.02,
+        "dropout_max": 0.1
+      },
+      "train_sampler": "shuffle",
+      "loss": "class-balanced focal",
+      "gamma": 2.0,
+      "class_weights": "training_counts"
+    }
+  },
+  "ideas_patient_control__ptv3__geometry__stratified": {
+    "status": "experiment_configuration",
+    "task": "ideas_patient_control",
+    "method": "ptv3",
+    "kind": "point",
+    "setting": "geometry",
+    "sampling": "stratified",
+    "n_classes": 2,
+    "folds": 5,
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "n_points": 4096,
+    "raw_channels": [
+      "xyz",
+      "normal",
+      "curvature"
+    ],
+    "external_atlas": false,
+    "clinical": [],
+    "model_settings": {
+      "patch_size": 128,
+      "encoder_width": 64
+    },
+    "implementation_options": {
+      "gamma_for_shared_loss": 2.0,
+      "neural_defaults": "See implementation_defaults.json for AdamW, warmup, clipping order, early stopping, sampler and loss conventions"
+    },
+    "requires_verified_assignments": true,
+    "training": {
+      "optimizer": "AdamW",
+      "learning_rate": 0.001,
+      "weight_decay": 0.0001,
+      "max_epochs": 300,
+      "linear_warmup_epochs": 10,
+      "schedule_after_warmup": "cosine",
+      "minimum_learning_rate": 1e-06,
+      "gradient_norm_clip": 5.0,
+      "classification_head_dropout": 0.3,
+      "mixed_precision": true,
+      "early_stopping_patience_epochs": 40,
+      "checkpoint": "best validation score",
+      "mode": "max",
+      "class_balance": "medical: n / (C * n_c), from training only before any balancing; ScanObjectNN: 1",
+      "batch_size": 8,
+      "select": "AUC",
+      "train_augmentation": {
+        "rotation_degrees": [
+          -10,
+          10
+        ],
+        "isotropic_scale": [
+          0.9,
+          1.1
+        ],
+        "jitter_std": 0.005,
+        "jitter_abs_clip": 0.02,
+        "dropout_max": 0.1
+      },
+      "train_sampler": "shuffle",
+      "loss": "class-balanced focal",
+      "gamma": 2.0,
+      "class_weights": "training_counts"
+    }
+  },
+  "ideas_patient_control__pointmamba__geometry__stratified": {
+    "status": "experiment_configuration",
+    "task": "ideas_patient_control",
+    "method": "pointmamba",
+    "kind": "point",
+    "setting": "geometry",
+    "sampling": "stratified",
+    "n_classes": 2,
+    "folds": 5,
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "n_points": 4096,
+    "raw_channels": [
+      "xyz",
+      "normal",
+      "curvature"
+    ],
+    "external_atlas": false,
+    "clinical": [],
+    "model_settings": {
+      "token_width": 256,
+      "group_size": 32
+    },
+    "implementation_options": {
+      "gamma_for_shared_loss": 2.0,
+      "neural_defaults": "See implementation_defaults.json for AdamW, warmup, clipping order, early stopping, sampler and loss conventions"
+    },
+    "requires_verified_assignments": true,
+    "training": {
+      "optimizer": "AdamW",
+      "learning_rate": 0.001,
+      "weight_decay": 0.0001,
+      "max_epochs": 300,
+      "linear_warmup_epochs": 10,
+      "schedule_after_warmup": "cosine",
+      "minimum_learning_rate": 1e-06,
+      "gradient_norm_clip": 5.0,
+      "classification_head_dropout": 0.3,
+      "mixed_precision": true,
+      "early_stopping_patience_epochs": 40,
+      "checkpoint": "best validation score",
+      "mode": "max",
+      "class_balance": "medical: n / (C * n_c), from training only before any balancing; ScanObjectNN: 1",
+      "batch_size": 8,
+      "select": "AUC",
+      "train_augmentation": {
+        "rotation_degrees": [
+          -10,
+          10
+        ],
+        "isotropic_scale": [
+          0.9,
+          1.1
+        ],
+        "jitter_std": 0.005,
+        "jitter_abs_clip": 0.02,
+        "dropout_max": 0.1
+      },
+      "train_sampler": "shuffle",
+      "loss": "class-balanced focal",
+      "gamma": 2.0,
+      "class_weights": "training_counts"
+    }
+  },
+  "ideas_patient_control__spectral_informed_mamba__geometry__stratified": {
+    "status": "experiment_configuration",
+    "task": "ideas_patient_control",
+    "method": "spectral_informed_mamba",
+    "kind": "point",
+    "setting": "geometry",
+    "sampling": "stratified",
+    "n_classes": 2,
+    "folds": 5,
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "n_points": 4096,
+    "raw_channels": [
+      "xyz",
+      "normal",
+      "curvature"
+    ],
+    "external_atlas": false,
+    "clinical": [],
+    "model_settings": {
+      "spectral_neighbors": 16,
+      "embedding_width": 128
+    },
+    "implementation_options": {
+      "gamma_for_shared_loss": 2.0,
+      "neural_defaults": "See implementation_defaults.json for AdamW, warmup, clipping order, early stopping, sampler and loss conventions"
+    },
+    "requires_verified_assignments": true,
+    "training": {
+      "optimizer": "AdamW",
+      "learning_rate": 0.001,
+      "weight_decay": 0.0001,
+      "max_epochs": 300,
+      "linear_warmup_epochs": 10,
+      "schedule_after_warmup": "cosine",
+      "minimum_learning_rate": 1e-06,
+      "gradient_norm_clip": 5.0,
+      "classification_head_dropout": 0.3,
+      "mixed_precision": true,
+      "early_stopping_patience_epochs": 40,
+      "checkpoint": "best validation score",
+      "mode": "max",
+      "class_balance": "medical: n / (C * n_c), from training only before any balancing; ScanObjectNN: 1",
+      "batch_size": 8,
+      "select": "AUC",
+      "train_augmentation": {
+        "rotation_degrees": [
+          -10,
+          10
+        ],
+        "isotropic_scale": [
+          0.9,
+          1.1
+        ],
+        "jitter_std": 0.005,
+        "jitter_abs_clip": 0.02,
+        "dropout_max": 0.1
+      },
+      "train_sampler": "shuffle",
+      "loss": "class-balanced focal",
+      "gamma": 2.0,
+      "class_weights": "training_counts"
+    }
+  },
+  "ideas_patient_control__pointmil__geometry__stratified": {
+    "status": "experiment_configuration",
+    "task": "ideas_patient_control",
+    "method": "pointmil",
+    "kind": "point",
+    "setting": "geometry",
+    "sampling": "stratified",
+    "n_classes": 2,
+    "folds": 5,
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "n_points": 4096,
+    "raw_channels": [
+      "xyz",
+      "normal",
+      "curvature"
+    ],
+    "external_atlas": false,
+    "clinical": [],
+    "model_settings": {
+      "instance_embedding_width": 128,
+      "pooling": "attention"
+    },
+    "implementation_options": {
+      "gamma_for_shared_loss": 2.0,
+      "neural_defaults": "See implementation_defaults.json for AdamW, warmup, clipping order, early stopping, sampler and loss conventions"
+    },
+    "requires_verified_assignments": true,
+    "training": {
+      "optimizer": "AdamW",
+      "learning_rate": 0.001,
+      "weight_decay": 0.0001,
+      "max_epochs": 300,
+      "linear_warmup_epochs": 10,
+      "schedule_after_warmup": "cosine",
+      "minimum_learning_rate": 1e-06,
+      "gradient_norm_clip": 5.0,
+      "classification_head_dropout": 0.3,
+      "mixed_precision": true,
+      "early_stopping_patience_epochs": 40,
+      "checkpoint": "best validation score",
+      "mode": "max",
+      "class_balance": "medical: n / (C * n_c), from training only before any balancing; ScanObjectNN: 1",
+      "batch_size": 8,
+      "select": "AUC",
+      "train_augmentation": {
+        "rotation_degrees": [
+          -10,
+          10
+        ],
+        "isotropic_scale": [
+          0.9,
+          1.1
+        ],
+        "jitter_std": 0.005,
+        "jitter_abs_clip": 0.02,
+        "dropout_max": 0.1
+      },
+      "train_sampler": "shuffle",
+      "loss": "class-balanced focal",
+      "gamma": 2.0,
+      "class_weights": "training_counts"
+    }
+  },
+  "ideas_patient_control__gspoint__geometry__stratified": {
+    "status": "experiment_configuration",
+    "task": "ideas_patient_control",
+    "method": "gspoint",
+    "kind": "point",
+    "setting": "geometry",
+    "sampling": "stratified",
+    "n_classes": 2,
+    "folds": 5,
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "n_points": 4096,
+    "raw_channels": [
+      "xyz",
+      "normal",
+      "curvature"
+    ],
+    "external_atlas": false,
+    "clinical": [],
+    "model_settings": {
+      "neighbors": 16,
+      "smoothing_strength": 0.3
+    },
+    "implementation_options": {
+      "gamma_for_shared_loss": 2.0,
+      "neural_defaults": "See implementation_defaults.json for AdamW, warmup, clipping order, early stopping, sampler and loss conventions"
+    },
+    "requires_verified_assignments": true,
+    "training": {
+      "optimizer": "AdamW",
+      "learning_rate": 0.001,
+      "weight_decay": 0.0001,
+      "max_epochs": 300,
+      "linear_warmup_epochs": 10,
+      "schedule_after_warmup": "cosine",
+      "minimum_learning_rate": 1e-06,
+      "gradient_norm_clip": 5.0,
+      "classification_head_dropout": 0.3,
+      "mixed_precision": true,
+      "early_stopping_patience_epochs": 40,
+      "checkpoint": "best validation score",
+      "mode": "max",
+      "class_balance": "medical: n / (C * n_c), from training only before any balancing; ScanObjectNN: 1",
+      "batch_size": 8,
+      "select": "AUC",
+      "train_augmentation": {
+        "rotation_degrees": [
+          -10,
+          10
+        ],
+        "isotropic_scale": [
+          0.9,
+          1.1
+        ],
+        "jitter_std": 0.005,
+        "jitter_abs_clip": 0.02,
+        "dropout_max": 0.1
+      },
+      "train_sampler": "shuffle",
+      "loss": "class-balanced focal",
+      "gamma": 2.0,
+      "class_weights": "training_counts"
+    }
+  },
+  "ideas_patient_control__eckconv__geometry__stratified": {
+    "status": "experiment_configuration",
+    "task": "ideas_patient_control",
+    "method": "eckconv",
+    "kind": "point",
+    "setting": "geometry",
+    "sampling": "stratified",
+    "n_classes": 2,
+    "folds": 5,
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "n_points": 4096,
+    "raw_channels": [
+      "xyz",
+      "normal",
+      "curvature"
+    ],
+    "external_atlas": false,
+    "clinical": [],
+    "model_settings": {
+      "neighbors": 16,
+      "kernel_width": 64
+    },
+    "implementation_options": {
+      "gamma_for_shared_loss": 2.0,
+      "neural_defaults": "See implementation_defaults.json for AdamW, warmup, clipping order, early stopping, sampler and loss conventions"
+    },
+    "requires_verified_assignments": true,
+    "training": {
+      "optimizer": "AdamW",
+      "learning_rate": 0.001,
+      "weight_decay": 0.0001,
+      "max_epochs": 300,
+      "linear_warmup_epochs": 10,
+      "schedule_after_warmup": "cosine",
+      "minimum_learning_rate": 1e-06,
+      "gradient_norm_clip": 5.0,
+      "classification_head_dropout": 0.3,
+      "mixed_precision": true,
+      "early_stopping_patience_epochs": 40,
+      "checkpoint": "best validation score",
+      "mode": "max",
+      "class_balance": "medical: n / (C * n_c), from training only before any balancing; ScanObjectNN: 1",
+      "batch_size": 8,
+      "select": "AUC",
+      "train_augmentation": {
+        "rotation_degrees": [
+          -10,
+          10
+        ],
+        "isotropic_scale": [
+          0.9,
+          1.1
+        ],
+        "jitter_std": 0.005,
+        "jitter_abs_clip": 0.02,
+        "dropout_max": 0.1
+      },
+      "train_sampler": "shuffle",
+      "loss": "class-balanced focal",
+      "gamma": 2.0,
+      "class_weights": "training_counts"
+    }
+  },
+  "intra__prism_g__geometry__fps": {
+    "status": "experiment_configuration",
+    "task": "intra",
+    "method": "prism_g",
+    "kind": "prism",
+    "setting": "geometry",
+    "sampling": "fps",
+    "n_classes": 2,
+    "folds": 5,
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "n_points": 2048,
+    "raw_channels": [
+      "xyz",
+      "normal",
+      "curvature"
+    ],
+    "external_atlas": false,
+    "clinical": [],
+    "model_settings": {
+      "hidden_dim": 128,
+      "point_k": 16,
+      "latent_regions": 32,
+      "interaction_stages": 2,
+      "hybrid_distance": {
+        "alpha_p": 1.0,
+        "alpha_n": 0.5,
+        "alpha_kappa": 0.5,
+        "alpha_h": 0.1
+      },
+      "temperature": 0.5,
+      "eta_s": 1.0,
+      "sigma_R": 0.2,
+      "normalization": "row sparsemax",
+      "lambda_bal": 1.0,
+      "lambda_order": [
+        "aux",
+        "pri",
+        "assign",
+        "graph",
+        "smooth",
+        "evi",
+        "pred"
+      ],
+      "external_prior": false,
+      "beta": 0.0,
+      "alpha_pri": 0.0,
+      "lambda": [
+        0.2,
+        0,
+        0.01,
+        0.01,
+        0.01,
+        0.1,
+        0.1
+      ]
+    },
+    "implementation_options": {
+      "alpha_geo": 1.0,
+      "alpha_feat": 1.0,
+      "neural_defaults": "See implementation_defaults.json for AdamW, warmup, clipping order, early stopping, sampler and loss conventions"
+    },
+    "requires_verified_assignments": true,
+    "training": {
+      "optimizer": "AdamW",
+      "learning_rate": 0.001,
+      "weight_decay": 0.0001,
+      "max_epochs": 300,
+      "linear_warmup_epochs": 10,
+      "schedule_after_warmup": "cosine",
+      "minimum_learning_rate": 1e-06,
+      "gradient_norm_clip": 5.0,
+      "classification_head_dropout": 0.3,
+      "mixed_precision": true,
+      "early_stopping_patience_epochs": 40,
+      "checkpoint": "best validation score",
+      "mode": "max",
+      "class_balance": "medical: n / (C * n_c), from training only before any balancing; ScanObjectNN: 1",
+      "batch_size": 16,
+      "select": "AUC",
+      "train_augmentation": {
+        "rotation_degrees": [
+          -10,
+          10
+        ],
+        "isotropic_scale": [
+          0.9,
+          1.1
+        ],
+        "jitter_std": 0.005,
+        "jitter_abs_clip": 0.02,
+        "dropout_max": 0.1
+      },
+      "train_sampler": "class_balanced",
+      "loss": "class-balanced focal",
+      "gamma": 2.0,
+      "class_weights": "training_counts"
+    }
+  },
+  "intra__dgcnn__geometry__fps": {
+    "status": "experiment_configuration",
+    "task": "intra",
+    "method": "dgcnn",
+    "kind": "point",
+    "setting": "geometry",
+    "sampling": "fps",
+    "n_classes": 2,
+    "folds": 5,
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "n_points": 2048,
+    "raw_channels": [
+      "xyz",
+      "normal",
+      "curvature"
+    ],
+    "external_atlas": false,
+    "clinical": [],
+    "model_settings": {
+      "k": 20,
+      "embedding_dim": 1024
+    },
+    "implementation_options": {
+      "gamma_for_shared_loss": 2.0,
+      "neural_defaults": "See implementation_defaults.json for AdamW, warmup, clipping order, early stopping, sampler and loss conventions"
+    },
+    "requires_verified_assignments": true,
+    "training": {
+      "optimizer": "AdamW",
+      "learning_rate": 0.001,
+      "weight_decay": 0.0001,
+      "max_epochs": 300,
+      "linear_warmup_epochs": 10,
+      "schedule_after_warmup": "cosine",
+      "minimum_learning_rate": 1e-06,
+      "gradient_norm_clip": 5.0,
+      "classification_head_dropout": 0.3,
+      "mixed_precision": true,
+      "early_stopping_patience_epochs": 40,
+      "checkpoint": "best validation score",
+      "mode": "max",
+      "class_balance": "medical: n / (C * n_c), from training only before any balancing; ScanObjectNN: 1",
+      "batch_size": 16,
+      "select": "AUC",
+      "train_augmentation": {
+        "rotation_degrees": [
+          -10,
+          10
+        ],
+        "isotropic_scale": [
+          0.9,
+          1.1
+        ],
+        "jitter_std": 0.005,
+        "jitter_abs_clip": 0.02,
+        "dropout_max": 0.1
+      },
+      "train_sampler": "class_balanced",
+      "loss": "class-balanced focal",
+      "gamma": 2.0,
+      "class_weights": "training_counts"
+    }
+  },
+  "intra__point_transformer__geometry__fps": {
+    "status": "experiment_configuration",
+    "task": "intra",
+    "method": "point_transformer",
+    "kind": "point",
+    "setting": "geometry",
+    "sampling": "fps",
+    "n_classes": 2,
+    "folds": 5,
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "n_points": 2048,
+    "raw_channels": [
+      "xyz",
+      "normal",
+      "curvature"
+    ],
+    "external_atlas": false,
+    "clinical": [],
+    "model_settings": {
+      "neighbors": 16,
+      "feature_width": 64
+    },
+    "implementation_options": {
+      "gamma_for_shared_loss": 2.0,
+      "neural_defaults": "See implementation_defaults.json for AdamW, warmup, clipping order, early stopping, sampler and loss conventions"
+    },
+    "requires_verified_assignments": true,
+    "training": {
+      "optimizer": "AdamW",
+      "learning_rate": 0.001,
+      "weight_decay": 0.0001,
+      "max_epochs": 300,
+      "linear_warmup_epochs": 10,
+      "schedule_after_warmup": "cosine",
+      "minimum_learning_rate": 1e-06,
+      "gradient_norm_clip": 5.0,
+      "classification_head_dropout": 0.3,
+      "mixed_precision": true,
+      "early_stopping_patience_epochs": 40,
+      "checkpoint": "best validation score",
+      "mode": "max",
+      "class_balance": "medical: n / (C * n_c), from training only before any balancing; ScanObjectNN: 1",
+      "batch_size": 16,
+      "select": "AUC",
+      "train_augmentation": {
+        "rotation_degrees": [
+          -10,
+          10
+        ],
+        "isotropic_scale": [
+          0.9,
+          1.1
+        ],
+        "jitter_std": 0.005,
+        "jitter_abs_clip": 0.02,
+        "dropout_max": 0.1
+      },
+      "train_sampler": "class_balanced",
+      "loss": "class-balanced focal",
+      "gamma": 2.0,
+      "class_weights": "training_counts"
+    }
+  },
+  "intra__pointmlp__geometry__fps": {
+    "status": "experiment_configuration",
+    "task": "intra",
+    "method": "pointmlp",
+    "kind": "point",
+    "setting": "geometry",
+    "sampling": "fps",
+    "n_classes": 2,
+    "folds": 5,
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "n_points": 2048,
+    "raw_channels": [
+      "xyz",
+      "normal",
+      "curvature"
+    ],
+    "external_atlas": false,
+    "clinical": [],
+    "model_settings": {
+      "embedding_dim": 64,
+      "neighbors": 24
+    },
+    "implementation_options": {
+      "gamma_for_shared_loss": 2.0,
+      "neural_defaults": "See implementation_defaults.json for AdamW, warmup, clipping order, early stopping, sampler and loss conventions"
+    },
+    "requires_verified_assignments": true,
+    "training": {
+      "optimizer": "AdamW",
+      "learning_rate": 0.001,
+      "weight_decay": 0.0001,
+      "max_epochs": 300,
+      "linear_warmup_epochs": 10,
+      "schedule_after_warmup": "cosine",
+      "minimum_learning_rate": 1e-06,
+      "gradient_norm_clip": 5.0,
+      "classification_head_dropout": 0.3,
+      "mixed_precision": true,
+      "early_stopping_patience_epochs": 40,
+      "checkpoint": "best validation score",
+      "mode": "max",
+      "class_balance": "medical: n / (C * n_c), from training only before any balancing; ScanObjectNN: 1",
+      "batch_size": 16,
+      "select": "AUC",
+      "train_augmentation": {
+        "rotation_degrees": [
+          -10,
+          10
+        ],
+        "isotropic_scale": [
+          0.9,
+          1.1
+        ],
+        "jitter_std": 0.005,
+        "jitter_abs_clip": 0.02,
+        "dropout_max": 0.1
+      },
+      "train_sampler": "class_balanced",
+      "loss": "class-balanced focal",
+      "gamma": 2.0,
+      "class_weights": "training_counts"
+    }
+  },
+  "intra__pointnext__geometry__fps": {
+    "status": "experiment_configuration",
+    "task": "intra",
+    "method": "pointnext",
+    "kind": "point",
+    "setting": "geometry",
+    "sampling": "fps",
+    "n_classes": 2,
+    "folds": 5,
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "n_points": 2048,
+    "raw_channels": [
+      "xyz",
+      "normal",
+      "curvature"
+    ],
+    "external_atlas": false,
+    "clinical": [],
+    "model_settings": {
+      "initial_width": 32,
+      "neighbors": 32
+    },
+    "implementation_options": {
+      "gamma_for_shared_loss": 2.0,
+      "neural_defaults": "See implementation_defaults.json for AdamW, warmup, clipping order, early stopping, sampler and loss conventions"
+    },
+    "requires_verified_assignments": true,
+    "training": {
+      "optimizer": "AdamW",
+      "learning_rate": 0.001,
+      "weight_decay": 0.0001,
+      "max_epochs": 300,
+      "linear_warmup_epochs": 10,
+      "schedule_after_warmup": "cosine",
+      "minimum_learning_rate": 1e-06,
+      "gradient_norm_clip": 5.0,
+      "classification_head_dropout": 0.3,
+      "mixed_precision": true,
+      "early_stopping_patience_epochs": 40,
+      "checkpoint": "best validation score",
+      "mode": "max",
+      "class_balance": "medical: n / (C * n_c), from training only before any balancing; ScanObjectNN: 1",
+      "batch_size": 16,
+      "select": "AUC",
+      "train_augmentation": {
+        "rotation_degrees": [
+          -10,
+          10
+        ],
+        "isotropic_scale": [
+          0.9,
+          1.1
+        ],
+        "jitter_std": 0.005,
+        "jitter_abs_clip": 0.02,
+        "dropout_max": 0.1
+      },
+      "train_sampler": "class_balanced",
+      "loss": "class-balanced focal",
+      "gamma": 2.0,
+      "class_weights": "training_counts"
+    }
+  },
+  "intra__repsurf__geometry__fps": {
+    "status": "experiment_configuration",
+    "task": "intra",
+    "method": "repsurf",
+    "kind": "point",
+    "setting": "geometry",
+    "sampling": "fps",
+    "n_classes": 2,
+    "folds": 5,
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "n_points": 2048,
+    "raw_channels": [
+      "xyz",
+      "normal",
+      "curvature"
+    ],
+    "external_atlas": false,
+    "clinical": [],
+    "model_settings": {
+      "neighbors": 8,
+      "surface_representation": "umbrella"
+    },
+    "implementation_options": {
+      "gamma_for_shared_loss": 2.0,
+      "neural_defaults": "See implementation_defaults.json for AdamW, warmup, clipping order, early stopping, sampler and loss conventions"
+    },
+    "requires_verified_assignments": true,
+    "training": {
+      "optimizer": "AdamW",
+      "learning_rate": 0.001,
+      "weight_decay": 0.0001,
+      "max_epochs": 300,
+      "linear_warmup_epochs": 10,
+      "schedule_after_warmup": "cosine",
+      "minimum_learning_rate": 1e-06,
+      "gradient_norm_clip": 5.0,
+      "classification_head_dropout": 0.3,
+      "mixed_precision": true,
+      "early_stopping_patience_epochs": 40,
+      "checkpoint": "best validation score",
+      "mode": "max",
+      "class_balance": "medical: n / (C * n_c), from training only before any balancing; ScanObjectNN: 1",
+      "batch_size": 16,
+      "select": "AUC",
+      "train_augmentation": {
+        "rotation_degrees": [
+          -10,
+          10
+        ],
+        "isotropic_scale": [
+          0.9,
+          1.1
+        ],
+        "jitter_std": 0.005,
+        "jitter_abs_clip": 0.02,
+        "dropout_max": 0.1
+      },
+      "train_sampler": "class_balanced",
+      "loss": "class-balanced focal",
+      "gamma": 2.0,
+      "class_weights": "training_counts"
+    }
+  },
+  "intra__ptv3__geometry__fps": {
+    "status": "experiment_configuration",
+    "task": "intra",
+    "method": "ptv3",
+    "kind": "point",
+    "setting": "geometry",
+    "sampling": "fps",
+    "n_classes": 2,
+    "folds": 5,
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "n_points": 2048,
+    "raw_channels": [
+      "xyz",
+      "normal",
+      "curvature"
+    ],
+    "external_atlas": false,
+    "clinical": [],
+    "model_settings": {
+      "patch_size": 128,
+      "encoder_width": 64
+    },
+    "implementation_options": {
+      "gamma_for_shared_loss": 2.0,
+      "neural_defaults": "See implementation_defaults.json for AdamW, warmup, clipping order, early stopping, sampler and loss conventions"
+    },
+    "requires_verified_assignments": true,
+    "training": {
+      "optimizer": "AdamW",
+      "learning_rate": 0.001,
+      "weight_decay": 0.0001,
+      "max_epochs": 300,
+      "linear_warmup_epochs": 10,
+      "schedule_after_warmup": "cosine",
+      "minimum_learning_rate": 1e-06,
+      "gradient_norm_clip": 5.0,
+      "classification_head_dropout": 0.3,
+      "mixed_precision": true,
+      "early_stopping_patience_epochs": 40,
+      "checkpoint": "best validation score",
+      "mode": "max",
+      "class_balance": "medical: n / (C * n_c), from training only before any balancing; ScanObjectNN: 1",
+      "batch_size": 16,
+      "select": "AUC",
+      "train_augmentation": {
+        "rotation_degrees": [
+          -10,
+          10
+        ],
+        "isotropic_scale": [
+          0.9,
+          1.1
+        ],
+        "jitter_std": 0.005,
+        "jitter_abs_clip": 0.02,
+        "dropout_max": 0.1
+      },
+      "train_sampler": "class_balanced",
+      "loss": "class-balanced focal",
+      "gamma": 2.0,
+      "class_weights": "training_counts"
+    }
+  },
+  "intra__pointmamba__geometry__fps": {
+    "status": "experiment_configuration",
+    "task": "intra",
+    "method": "pointmamba",
+    "kind": "point",
+    "setting": "geometry",
+    "sampling": "fps",
+    "n_classes": 2,
+    "folds": 5,
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "n_points": 2048,
+    "raw_channels": [
+      "xyz",
+      "normal",
+      "curvature"
+    ],
+    "external_atlas": false,
+    "clinical": [],
+    "model_settings": {
+      "token_width": 256,
+      "group_size": 32
+    },
+    "implementation_options": {
+      "gamma_for_shared_loss": 2.0,
+      "neural_defaults": "See implementation_defaults.json for AdamW, warmup, clipping order, early stopping, sampler and loss conventions"
+    },
+    "requires_verified_assignments": true,
+    "training": {
+      "optimizer": "AdamW",
+      "learning_rate": 0.001,
+      "weight_decay": 0.0001,
+      "max_epochs": 300,
+      "linear_warmup_epochs": 10,
+      "schedule_after_warmup": "cosine",
+      "minimum_learning_rate": 1e-06,
+      "gradient_norm_clip": 5.0,
+      "classification_head_dropout": 0.3,
+      "mixed_precision": true,
+      "early_stopping_patience_epochs": 40,
+      "checkpoint": "best validation score",
+      "mode": "max",
+      "class_balance": "medical: n / (C * n_c), from training only before any balancing; ScanObjectNN: 1",
+      "batch_size": 16,
+      "select": "AUC",
+      "train_augmentation": {
+        "rotation_degrees": [
+          -10,
+          10
+        ],
+        "isotropic_scale": [
+          0.9,
+          1.1
+        ],
+        "jitter_std": 0.005,
+        "jitter_abs_clip": 0.02,
+        "dropout_max": 0.1
+      },
+      "train_sampler": "class_balanced",
+      "loss": "class-balanced focal",
+      "gamma": 2.0,
+      "class_weights": "training_counts"
+    }
+  },
+  "intra__spectral_informed_mamba__geometry__fps": {
+    "status": "experiment_configuration",
+    "task": "intra",
+    "method": "spectral_informed_mamba",
+    "kind": "point",
+    "setting": "geometry",
+    "sampling": "fps",
+    "n_classes": 2,
+    "folds": 5,
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "n_points": 2048,
+    "raw_channels": [
+      "xyz",
+      "normal",
+      "curvature"
+    ],
+    "external_atlas": false,
+    "clinical": [],
+    "model_settings": {
+      "spectral_neighbors": 16,
+      "embedding_width": 128
+    },
+    "implementation_options": {
+      "gamma_for_shared_loss": 2.0,
+      "neural_defaults": "See implementation_defaults.json for AdamW, warmup, clipping order, early stopping, sampler and loss conventions"
+    },
+    "requires_verified_assignments": true,
+    "training": {
+      "optimizer": "AdamW",
+      "learning_rate": 0.001,
+      "weight_decay": 0.0001,
+      "max_epochs": 300,
+      "linear_warmup_epochs": 10,
+      "schedule_after_warmup": "cosine",
+      "minimum_learning_rate": 1e-06,
+      "gradient_norm_clip": 5.0,
+      "classification_head_dropout": 0.3,
+      "mixed_precision": true,
+      "early_stopping_patience_epochs": 40,
+      "checkpoint": "best validation score",
+      "mode": "max",
+      "class_balance": "medical: n / (C * n_c), from training only before any balancing; ScanObjectNN: 1",
+      "batch_size": 16,
+      "select": "AUC",
+      "train_augmentation": {
+        "rotation_degrees": [
+          -10,
+          10
+        ],
+        "isotropic_scale": [
+          0.9,
+          1.1
+        ],
+        "jitter_std": 0.005,
+        "jitter_abs_clip": 0.02,
+        "dropout_max": 0.1
+      },
+      "train_sampler": "class_balanced",
+      "loss": "class-balanced focal",
+      "gamma": 2.0,
+      "class_weights": "training_counts"
+    }
+  },
+  "intra__pointmil__geometry__fps": {
+    "status": "experiment_configuration",
+    "task": "intra",
+    "method": "pointmil",
+    "kind": "point",
+    "setting": "geometry",
+    "sampling": "fps",
+    "n_classes": 2,
+    "folds": 5,
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "n_points": 2048,
+    "raw_channels": [
+      "xyz",
+      "normal",
+      "curvature"
+    ],
+    "external_atlas": false,
+    "clinical": [],
+    "model_settings": {
+      "instance_embedding_width": 128,
+      "pooling": "attention"
+    },
+    "implementation_options": {
+      "gamma_for_shared_loss": 2.0,
+      "neural_defaults": "See implementation_defaults.json for AdamW, warmup, clipping order, early stopping, sampler and loss conventions"
+    },
+    "requires_verified_assignments": true,
+    "training": {
+      "optimizer": "AdamW",
+      "learning_rate": 0.001,
+      "weight_decay": 0.0001,
+      "max_epochs": 300,
+      "linear_warmup_epochs": 10,
+      "schedule_after_warmup": "cosine",
+      "minimum_learning_rate": 1e-06,
+      "gradient_norm_clip": 5.0,
+      "classification_head_dropout": 0.3,
+      "mixed_precision": true,
+      "early_stopping_patience_epochs": 40,
+      "checkpoint": "best validation score",
+      "mode": "max",
+      "class_balance": "medical: n / (C * n_c), from training only before any balancing; ScanObjectNN: 1",
+      "batch_size": 16,
+      "select": "AUC",
+      "train_augmentation": {
+        "rotation_degrees": [
+          -10,
+          10
+        ],
+        "isotropic_scale": [
+          0.9,
+          1.1
+        ],
+        "jitter_std": 0.005,
+        "jitter_abs_clip": 0.02,
+        "dropout_max": 0.1
+      },
+      "train_sampler": "class_balanced",
+      "loss": "class-balanced focal",
+      "gamma": 2.0,
+      "class_weights": "training_counts"
+    }
+  },
+  "intra__gspoint__geometry__fps": {
+    "status": "experiment_configuration",
+    "task": "intra",
+    "method": "gspoint",
+    "kind": "point",
+    "setting": "geometry",
+    "sampling": "fps",
+    "n_classes": 2,
+    "folds": 5,
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "n_points": 2048,
+    "raw_channels": [
+      "xyz",
+      "normal",
+      "curvature"
+    ],
+    "external_atlas": false,
+    "clinical": [],
+    "model_settings": {
+      "neighbors": 16,
+      "smoothing_strength": 0.3
+    },
+    "implementation_options": {
+      "gamma_for_shared_loss": 2.0,
+      "neural_defaults": "See implementation_defaults.json for AdamW, warmup, clipping order, early stopping, sampler and loss conventions"
+    },
+    "requires_verified_assignments": true,
+    "training": {
+      "optimizer": "AdamW",
+      "learning_rate": 0.001,
+      "weight_decay": 0.0001,
+      "max_epochs": 300,
+      "linear_warmup_epochs": 10,
+      "schedule_after_warmup": "cosine",
+      "minimum_learning_rate": 1e-06,
+      "gradient_norm_clip": 5.0,
+      "classification_head_dropout": 0.3,
+      "mixed_precision": true,
+      "early_stopping_patience_epochs": 40,
+      "checkpoint": "best validation score",
+      "mode": "max",
+      "class_balance": "medical: n / (C * n_c), from training only before any balancing; ScanObjectNN: 1",
+      "batch_size": 16,
+      "select": "AUC",
+      "train_augmentation": {
+        "rotation_degrees": [
+          -10,
+          10
+        ],
+        "isotropic_scale": [
+          0.9,
+          1.1
+        ],
+        "jitter_std": 0.005,
+        "jitter_abs_clip": 0.02,
+        "dropout_max": 0.1
+      },
+      "train_sampler": "class_balanced",
+      "loss": "class-balanced focal",
+      "gamma": 2.0,
+      "class_weights": "training_counts"
+    }
+  },
+  "intra__eckconv__geometry__fps": {
+    "status": "experiment_configuration",
+    "task": "intra",
+    "method": "eckconv",
+    "kind": "point",
+    "setting": "geometry",
+    "sampling": "fps",
+    "n_classes": 2,
+    "folds": 5,
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "n_points": 2048,
+    "raw_channels": [
+      "xyz",
+      "normal",
+      "curvature"
+    ],
+    "external_atlas": false,
+    "clinical": [],
+    "model_settings": {
+      "neighbors": 16,
+      "kernel_width": 64
+    },
+    "implementation_options": {
+      "gamma_for_shared_loss": 2.0,
+      "neural_defaults": "See implementation_defaults.json for AdamW, warmup, clipping order, early stopping, sampler and loss conventions"
+    },
+    "requires_verified_assignments": true,
+    "training": {
+      "optimizer": "AdamW",
+      "learning_rate": 0.001,
+      "weight_decay": 0.0001,
+      "max_epochs": 300,
+      "linear_warmup_epochs": 10,
+      "schedule_after_warmup": "cosine",
+      "minimum_learning_rate": 1e-06,
+      "gradient_norm_clip": 5.0,
+      "classification_head_dropout": 0.3,
+      "mixed_precision": true,
+      "early_stopping_patience_epochs": 40,
+      "checkpoint": "best validation score",
+      "mode": "max",
+      "class_balance": "medical: n / (C * n_c), from training only before any balancing; ScanObjectNN: 1",
+      "batch_size": 16,
+      "select": "AUC",
+      "train_augmentation": {
+        "rotation_degrees": [
+          -10,
+          10
+        ],
+        "isotropic_scale": [
+          0.9,
+          1.1
+        ],
+        "jitter_std": 0.005,
+        "jitter_abs_clip": 0.02,
+        "dropout_max": 0.1
+      },
+      "train_sampler": "class_balanced",
+      "loss": "class-balanced focal",
+      "gamma": 2.0,
+      "class_weights": "training_counts"
+    }
+  },
+  "scanobjectnn__prism_g__geometry__official": {
+    "status": "experiment_configuration",
+    "task": "scanobjectnn",
+    "method": "prism_g",
+    "kind": "prism",
+    "setting": "geometry",
+    "sampling": "official",
+    "n_classes": 15,
+    "folds": 1,
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "n_points": 1024,
+    "raw_channels": [
+      "xyz"
+    ],
+    "external_atlas": false,
+    "clinical": [],
+    "model_settings": {
+      "hidden_dim": 128,
+      "point_k": 16,
+      "latent_regions": 32,
+      "interaction_stages": 2,
+      "hybrid_distance": {
+        "alpha_p": 1.0,
+        "alpha_n": 0.5,
+        "alpha_kappa": 0.5,
+        "alpha_h": 0.1
+      },
+      "temperature": 0.5,
+      "eta_s": 1.0,
+      "sigma_R": 0.2,
+      "normalization": "row sparsemax",
+      "lambda_bal": 1.0,
+      "lambda_order": [
+        "aux",
+        "pri",
+        "assign",
+        "graph",
+        "smooth",
+        "evi",
+        "pred"
+      ],
+      "external_prior": false,
+      "beta": 0.0,
+      "alpha_pri": 0.0,
+      "lambda": [
+        0.2,
+        0,
+        0.01,
+        0.01,
+        0.01,
+        0.1,
+        0.1
+      ]
+    },
+    "implementation_options": {
+      "alpha_geo": 1.0,
+      "alpha_feat": 1.0,
+      "neural_defaults": "See implementation_defaults.json for AdamW, warmup, clipping order, early stopping, sampler and loss conventions"
+    },
+    "requires_verified_assignments": true,
+    "training": {
+      "optimizer": "AdamW",
+      "learning_rate": 0.001,
+      "weight_decay": 0.0001,
+      "max_epochs": 300,
+      "linear_warmup_epochs": 10,
+      "schedule_after_warmup": "cosine",
+      "minimum_learning_rate": 1e-06,
+      "gradient_norm_clip": 5.0,
+      "classification_head_dropout": 0.3,
+      "mixed_precision": true,
+      "early_stopping_patience_epochs": 40,
+      "checkpoint": "best validation score",
+      "mode": "max",
+      "class_balance": "medical: n / (C * n_c), from training only before any balancing; ScanObjectNN: 1",
+      "batch_size": 32,
+      "select": "OA",
+      "train_augmentation": {
+        "vertical_rotation_degrees": [
+          0,
+          360
+        ],
+        "isotropic_scale": [
+          0.8,
+          1.2
+        ],
+        "translation_each_axis": [
+          -0.1,
+          0.1
+        ],
+        "jitter_std": 0.01,
+        "jitter_abs_clip": 0.05,
+        "dropout_max": 0.2
+      },
+      "train_sampler": "shuffle",
+      "loss": "cross_entropy",
+      "gamma": 0.0,
+      "class_weights": "ones"
+    }
+  },
+  "scanobjectnn__dgcnn__geometry__official": {
+    "status": "experiment_configuration",
+    "task": "scanobjectnn",
+    "method": "dgcnn",
+    "kind": "point",
+    "setting": "geometry",
+    "sampling": "official",
+    "n_classes": 15,
+    "folds": 1,
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "n_points": 1024,
+    "raw_channels": [
+      "xyz"
+    ],
+    "external_atlas": false,
+    "clinical": [],
+    "model_settings": {
+      "k": 20,
+      "embedding_dim": 1024
+    },
+    "implementation_options": {
+      "neural_defaults": "See implementation_defaults.json for AdamW, warmup, clipping order, early stopping, sampler and loss conventions"
+    },
+    "requires_verified_assignments": true,
+    "training": {
+      "optimizer": "AdamW",
+      "learning_rate": 0.001,
+      "weight_decay": 0.0001,
+      "max_epochs": 300,
+      "linear_warmup_epochs": 10,
+      "schedule_after_warmup": "cosine",
+      "minimum_learning_rate": 1e-06,
+      "gradient_norm_clip": 5.0,
+      "classification_head_dropout": 0.3,
+      "mixed_precision": true,
+      "early_stopping_patience_epochs": 40,
+      "checkpoint": "best validation score",
+      "mode": "max",
+      "class_balance": "medical: n / (C * n_c), from training only before any balancing; ScanObjectNN: 1",
+      "batch_size": 32,
+      "select": "OA",
+      "train_augmentation": {
+        "vertical_rotation_degrees": [
+          0,
+          360
+        ],
+        "isotropic_scale": [
+          0.8,
+          1.2
+        ],
+        "translation_each_axis": [
+          -0.1,
+          0.1
+        ],
+        "jitter_std": 0.01,
+        "jitter_abs_clip": 0.05,
+        "dropout_max": 0.2
+      },
+      "train_sampler": "shuffle",
+      "loss": "cross_entropy",
+      "gamma": 0.0,
+      "class_weights": "ones"
+    }
+  },
+  "scanobjectnn__point_transformer__geometry__official": {
+    "status": "experiment_configuration",
+    "task": "scanobjectnn",
+    "method": "point_transformer",
+    "kind": "point",
+    "setting": "geometry",
+    "sampling": "official",
+    "n_classes": 15,
+    "folds": 1,
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "n_points": 1024,
+    "raw_channels": [
+      "xyz"
+    ],
+    "external_atlas": false,
+    "clinical": [],
+    "model_settings": {
+      "neighbors": 16,
+      "feature_width": 64
+    },
+    "implementation_options": {
+      "neural_defaults": "See implementation_defaults.json for AdamW, warmup, clipping order, early stopping, sampler and loss conventions"
+    },
+    "requires_verified_assignments": true,
+    "training": {
+      "optimizer": "AdamW",
+      "learning_rate": 0.001,
+      "weight_decay": 0.0001,
+      "max_epochs": 300,
+      "linear_warmup_epochs": 10,
+      "schedule_after_warmup": "cosine",
+      "minimum_learning_rate": 1e-06,
+      "gradient_norm_clip": 5.0,
+      "classification_head_dropout": 0.3,
+      "mixed_precision": true,
+      "early_stopping_patience_epochs": 40,
+      "checkpoint": "best validation score",
+      "mode": "max",
+      "class_balance": "medical: n / (C * n_c), from training only before any balancing; ScanObjectNN: 1",
+      "batch_size": 32,
+      "select": "OA",
+      "train_augmentation": {
+        "vertical_rotation_degrees": [
+          0,
+          360
+        ],
+        "isotropic_scale": [
+          0.8,
+          1.2
+        ],
+        "translation_each_axis": [
+          -0.1,
+          0.1
+        ],
+        "jitter_std": 0.01,
+        "jitter_abs_clip": 0.05,
+        "dropout_max": 0.2
+      },
+      "train_sampler": "shuffle",
+      "loss": "cross_entropy",
+      "gamma": 0.0,
+      "class_weights": "ones"
+    }
+  },
+  "scanobjectnn__pointmlp__geometry__official": {
+    "status": "experiment_configuration",
+    "task": "scanobjectnn",
+    "method": "pointmlp",
+    "kind": "point",
+    "setting": "geometry",
+    "sampling": "official",
+    "n_classes": 15,
+    "folds": 1,
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "n_points": 1024,
+    "raw_channels": [
+      "xyz"
+    ],
+    "external_atlas": false,
+    "clinical": [],
+    "model_settings": {
+      "embedding_dim": 64,
+      "neighbors": 24
+    },
+    "implementation_options": {
+      "neural_defaults": "See implementation_defaults.json for AdamW, warmup, clipping order, early stopping, sampler and loss conventions"
+    },
+    "requires_verified_assignments": true,
+    "training": {
+      "optimizer": "AdamW",
+      "learning_rate": 0.001,
+      "weight_decay": 0.0001,
+      "max_epochs": 300,
+      "linear_warmup_epochs": 10,
+      "schedule_after_warmup": "cosine",
+      "minimum_learning_rate": 1e-06,
+      "gradient_norm_clip": 5.0,
+      "classification_head_dropout": 0.3,
+      "mixed_precision": true,
+      "early_stopping_patience_epochs": 40,
+      "checkpoint": "best validation score",
+      "mode": "max",
+      "class_balance": "medical: n / (C * n_c), from training only before any balancing; ScanObjectNN: 1",
+      "batch_size": 32,
+      "select": "OA",
+      "train_augmentation": {
+        "vertical_rotation_degrees": [
+          0,
+          360
+        ],
+        "isotropic_scale": [
+          0.8,
+          1.2
+        ],
+        "translation_each_axis": [
+          -0.1,
+          0.1
+        ],
+        "jitter_std": 0.01,
+        "jitter_abs_clip": 0.05,
+        "dropout_max": 0.2
+      },
+      "train_sampler": "shuffle",
+      "loss": "cross_entropy",
+      "gamma": 0.0,
+      "class_weights": "ones"
+    }
+  },
+  "scanobjectnn__pointnext__geometry__official": {
+    "status": "experiment_configuration",
+    "task": "scanobjectnn",
+    "method": "pointnext",
+    "kind": "point",
+    "setting": "geometry",
+    "sampling": "official",
+    "n_classes": 15,
+    "folds": 1,
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "n_points": 1024,
+    "raw_channels": [
+      "xyz"
+    ],
+    "external_atlas": false,
+    "clinical": [],
+    "model_settings": {
+      "initial_width": 32,
+      "neighbors": 32
+    },
+    "implementation_options": {
+      "neural_defaults": "See implementation_defaults.json for AdamW, warmup, clipping order, early stopping, sampler and loss conventions"
+    },
+    "requires_verified_assignments": true,
+    "training": {
+      "optimizer": "AdamW",
+      "learning_rate": 0.001,
+      "weight_decay": 0.0001,
+      "max_epochs": 300,
+      "linear_warmup_epochs": 10,
+      "schedule_after_warmup": "cosine",
+      "minimum_learning_rate": 1e-06,
+      "gradient_norm_clip": 5.0,
+      "classification_head_dropout": 0.3,
+      "mixed_precision": true,
+      "early_stopping_patience_epochs": 40,
+      "checkpoint": "best validation score",
+      "mode": "max",
+      "class_balance": "medical: n / (C * n_c), from training only before any balancing; ScanObjectNN: 1",
+      "batch_size": 32,
+      "select": "OA",
+      "train_augmentation": {
+        "vertical_rotation_degrees": [
+          0,
+          360
+        ],
+        "isotropic_scale": [
+          0.8,
+          1.2
+        ],
+        "translation_each_axis": [
+          -0.1,
+          0.1
+        ],
+        "jitter_std": 0.01,
+        "jitter_abs_clip": 0.05,
+        "dropout_max": 0.2
+      },
+      "train_sampler": "shuffle",
+      "loss": "cross_entropy",
+      "gamma": 0.0,
+      "class_weights": "ones"
+    }
+  },
+  "scanobjectnn__repsurf__geometry__official": {
+    "status": "experiment_configuration",
+    "task": "scanobjectnn",
+    "method": "repsurf",
+    "kind": "point",
+    "setting": "geometry",
+    "sampling": "official",
+    "n_classes": 15,
+    "folds": 1,
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "n_points": 1024,
+    "raw_channels": [
+      "xyz"
+    ],
+    "external_atlas": false,
+    "clinical": [],
+    "model_settings": {
+      "neighbors": 8,
+      "surface_representation": "umbrella"
+    },
+    "implementation_options": {
+      "neural_defaults": "See implementation_defaults.json for AdamW, warmup, clipping order, early stopping, sampler and loss conventions"
+    },
+    "requires_verified_assignments": true,
+    "training": {
+      "optimizer": "AdamW",
+      "learning_rate": 0.001,
+      "weight_decay": 0.0001,
+      "max_epochs": 300,
+      "linear_warmup_epochs": 10,
+      "schedule_after_warmup": "cosine",
+      "minimum_learning_rate": 1e-06,
+      "gradient_norm_clip": 5.0,
+      "classification_head_dropout": 0.3,
+      "mixed_precision": true,
+      "early_stopping_patience_epochs": 40,
+      "checkpoint": "best validation score",
+      "mode": "max",
+      "class_balance": "medical: n / (C * n_c), from training only before any balancing; ScanObjectNN: 1",
+      "batch_size": 32,
+      "select": "OA",
+      "train_augmentation": {
+        "vertical_rotation_degrees": [
+          0,
+          360
+        ],
+        "isotropic_scale": [
+          0.8,
+          1.2
+        ],
+        "translation_each_axis": [
+          -0.1,
+          0.1
+        ],
+        "jitter_std": 0.01,
+        "jitter_abs_clip": 0.05,
+        "dropout_max": 0.2
+      },
+      "train_sampler": "shuffle",
+      "loss": "cross_entropy",
+      "gamma": 0.0,
+      "class_weights": "ones"
+    }
+  },
+  "scanobjectnn__ptv3__geometry__official": {
+    "status": "experiment_configuration",
+    "task": "scanobjectnn",
+    "method": "ptv3",
+    "kind": "point",
+    "setting": "geometry",
+    "sampling": "official",
+    "n_classes": 15,
+    "folds": 1,
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "n_points": 1024,
+    "raw_channels": [
+      "xyz"
+    ],
+    "external_atlas": false,
+    "clinical": [],
+    "model_settings": {
+      "patch_size": 128,
+      "encoder_width": 64
+    },
+    "implementation_options": {
+      "neural_defaults": "See implementation_defaults.json for AdamW, warmup, clipping order, early stopping, sampler and loss conventions"
+    },
+    "requires_verified_assignments": true,
+    "training": {
+      "optimizer": "AdamW",
+      "learning_rate": 0.001,
+      "weight_decay": 0.0001,
+      "max_epochs": 300,
+      "linear_warmup_epochs": 10,
+      "schedule_after_warmup": "cosine",
+      "minimum_learning_rate": 1e-06,
+      "gradient_norm_clip": 5.0,
+      "classification_head_dropout": 0.3,
+      "mixed_precision": true,
+      "early_stopping_patience_epochs": 40,
+      "checkpoint": "best validation score",
+      "mode": "max",
+      "class_balance": "medical: n / (C * n_c), from training only before any balancing; ScanObjectNN: 1",
+      "batch_size": 32,
+      "select": "OA",
+      "train_augmentation": {
+        "vertical_rotation_degrees": [
+          0,
+          360
+        ],
+        "isotropic_scale": [
+          0.8,
+          1.2
+        ],
+        "translation_each_axis": [
+          -0.1,
+          0.1
+        ],
+        "jitter_std": 0.01,
+        "jitter_abs_clip": 0.05,
+        "dropout_max": 0.2
+      },
+      "train_sampler": "shuffle",
+      "loss": "cross_entropy",
+      "gamma": 0.0,
+      "class_weights": "ones"
+    }
+  },
+  "scanobjectnn__pointmamba__geometry__official": {
+    "status": "experiment_configuration",
+    "task": "scanobjectnn",
+    "method": "pointmamba",
+    "kind": "point",
+    "setting": "geometry",
+    "sampling": "official",
+    "n_classes": 15,
+    "folds": 1,
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "n_points": 1024,
+    "raw_channels": [
+      "xyz"
+    ],
+    "external_atlas": false,
+    "clinical": [],
+    "model_settings": {
+      "token_width": 256,
+      "group_size": 32
+    },
+    "implementation_options": {
+      "neural_defaults": "See implementation_defaults.json for AdamW, warmup, clipping order, early stopping, sampler and loss conventions"
+    },
+    "requires_verified_assignments": true,
+    "training": {
+      "optimizer": "AdamW",
+      "learning_rate": 0.001,
+      "weight_decay": 0.0001,
+      "max_epochs": 300,
+      "linear_warmup_epochs": 10,
+      "schedule_after_warmup": "cosine",
+      "minimum_learning_rate": 1e-06,
+      "gradient_norm_clip": 5.0,
+      "classification_head_dropout": 0.3,
+      "mixed_precision": true,
+      "early_stopping_patience_epochs": 40,
+      "checkpoint": "best validation score",
+      "mode": "max",
+      "class_balance": "medical: n / (C * n_c), from training only before any balancing; ScanObjectNN: 1",
+      "batch_size": 32,
+      "select": "OA",
+      "train_augmentation": {
+        "vertical_rotation_degrees": [
+          0,
+          360
+        ],
+        "isotropic_scale": [
+          0.8,
+          1.2
+        ],
+        "translation_each_axis": [
+          -0.1,
+          0.1
+        ],
+        "jitter_std": 0.01,
+        "jitter_abs_clip": 0.05,
+        "dropout_max": 0.2
+      },
+      "train_sampler": "shuffle",
+      "loss": "cross_entropy",
+      "gamma": 0.0,
+      "class_weights": "ones"
+    }
+  },
+  "scanobjectnn__spectral_informed_mamba__geometry__official": {
+    "status": "experiment_configuration",
+    "task": "scanobjectnn",
+    "method": "spectral_informed_mamba",
+    "kind": "point",
+    "setting": "geometry",
+    "sampling": "official",
+    "n_classes": 15,
+    "folds": 1,
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "n_points": 1024,
+    "raw_channels": [
+      "xyz"
+    ],
+    "external_atlas": false,
+    "clinical": [],
+    "model_settings": {
+      "spectral_neighbors": 16,
+      "embedding_width": 128
+    },
+    "implementation_options": {
+      "neural_defaults": "See implementation_defaults.json for AdamW, warmup, clipping order, early stopping, sampler and loss conventions"
+    },
+    "requires_verified_assignments": true,
+    "training": {
+      "optimizer": "AdamW",
+      "learning_rate": 0.001,
+      "weight_decay": 0.0001,
+      "max_epochs": 300,
+      "linear_warmup_epochs": 10,
+      "schedule_after_warmup": "cosine",
+      "minimum_learning_rate": 1e-06,
+      "gradient_norm_clip": 5.0,
+      "classification_head_dropout": 0.3,
+      "mixed_precision": true,
+      "early_stopping_patience_epochs": 40,
+      "checkpoint": "best validation score",
+      "mode": "max",
+      "class_balance": "medical: n / (C * n_c), from training only before any balancing; ScanObjectNN: 1",
+      "batch_size": 32,
+      "select": "OA",
+      "train_augmentation": {
+        "vertical_rotation_degrees": [
+          0,
+          360
+        ],
+        "isotropic_scale": [
+          0.8,
+          1.2
+        ],
+        "translation_each_axis": [
+          -0.1,
+          0.1
+        ],
+        "jitter_std": 0.01,
+        "jitter_abs_clip": 0.05,
+        "dropout_max": 0.2
+      },
+      "train_sampler": "shuffle",
+      "loss": "cross_entropy",
+      "gamma": 0.0,
+      "class_weights": "ones"
+    }
+  },
+  "scanobjectnn__pointmil__geometry__official": {
+    "status": "experiment_configuration",
+    "task": "scanobjectnn",
+    "method": "pointmil",
+    "kind": "point",
+    "setting": "geometry",
+    "sampling": "official",
+    "n_classes": 15,
+    "folds": 1,
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "n_points": 1024,
+    "raw_channels": [
+      "xyz"
+    ],
+    "external_atlas": false,
+    "clinical": [],
+    "model_settings": {
+      "instance_embedding_width": 128,
+      "pooling": "attention"
+    },
+    "implementation_options": {
+      "neural_defaults": "See implementation_defaults.json for AdamW, warmup, clipping order, early stopping, sampler and loss conventions"
+    },
+    "requires_verified_assignments": true,
+    "training": {
+      "optimizer": "AdamW",
+      "learning_rate": 0.001,
+      "weight_decay": 0.0001,
+      "max_epochs": 300,
+      "linear_warmup_epochs": 10,
+      "schedule_after_warmup": "cosine",
+      "minimum_learning_rate": 1e-06,
+      "gradient_norm_clip": 5.0,
+      "classification_head_dropout": 0.3,
+      "mixed_precision": true,
+      "early_stopping_patience_epochs": 40,
+      "checkpoint": "best validation score",
+      "mode": "max",
+      "class_balance": "medical: n / (C * n_c), from training only before any balancing; ScanObjectNN: 1",
+      "batch_size": 32,
+      "select": "OA",
+      "train_augmentation": {
+        "vertical_rotation_degrees": [
+          0,
+          360
+        ],
+        "isotropic_scale": [
+          0.8,
+          1.2
+        ],
+        "translation_each_axis": [
+          -0.1,
+          0.1
+        ],
+        "jitter_std": 0.01,
+        "jitter_abs_clip": 0.05,
+        "dropout_max": 0.2
+      },
+      "train_sampler": "shuffle",
+      "loss": "cross_entropy",
+      "gamma": 0.0,
+      "class_weights": "ones"
+    }
+  },
+  "scanobjectnn__gspoint__geometry__official": {
+    "status": "experiment_configuration",
+    "task": "scanobjectnn",
+    "method": "gspoint",
+    "kind": "point",
+    "setting": "geometry",
+    "sampling": "official",
+    "n_classes": 15,
+    "folds": 1,
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "n_points": 1024,
+    "raw_channels": [
+      "xyz"
+    ],
+    "external_atlas": false,
+    "clinical": [],
+    "model_settings": {
+      "neighbors": 16,
+      "smoothing_strength": 0.3
+    },
+    "implementation_options": {
+      "neural_defaults": "See implementation_defaults.json for AdamW, warmup, clipping order, early stopping, sampler and loss conventions"
+    },
+    "requires_verified_assignments": true,
+    "training": {
+      "optimizer": "AdamW",
+      "learning_rate": 0.001,
+      "weight_decay": 0.0001,
+      "max_epochs": 300,
+      "linear_warmup_epochs": 10,
+      "schedule_after_warmup": "cosine",
+      "minimum_learning_rate": 1e-06,
+      "gradient_norm_clip": 5.0,
+      "classification_head_dropout": 0.3,
+      "mixed_precision": true,
+      "early_stopping_patience_epochs": 40,
+      "checkpoint": "best validation score",
+      "mode": "max",
+      "class_balance": "medical: n / (C * n_c), from training only before any balancing; ScanObjectNN: 1",
+      "batch_size": 32,
+      "select": "OA",
+      "train_augmentation": {
+        "vertical_rotation_degrees": [
+          0,
+          360
+        ],
+        "isotropic_scale": [
+          0.8,
+          1.2
+        ],
+        "translation_each_axis": [
+          -0.1,
+          0.1
+        ],
+        "jitter_std": 0.01,
+        "jitter_abs_clip": 0.05,
+        "dropout_max": 0.2
+      },
+      "train_sampler": "shuffle",
+      "loss": "cross_entropy",
+      "gamma": 0.0,
+      "class_weights": "ones"
+    }
+  },
+  "scanobjectnn__eckconv__geometry__official": {
+    "status": "experiment_configuration",
+    "task": "scanobjectnn",
+    "method": "eckconv",
+    "kind": "point",
+    "setting": "geometry",
+    "sampling": "official",
+    "n_classes": 15,
+    "folds": 1,
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "n_points": 1024,
+    "raw_channels": [
+      "xyz"
+    ],
+    "external_atlas": false,
+    "clinical": [],
+    "model_settings": {
+      "neighbors": 16,
+      "kernel_width": 64
+    },
+    "implementation_options": {
+      "neural_defaults": "See implementation_defaults.json for AdamW, warmup, clipping order, early stopping, sampler and loss conventions"
+    },
+    "requires_verified_assignments": true,
+    "training": {
+      "optimizer": "AdamW",
+      "learning_rate": 0.001,
+      "weight_decay": 0.0001,
+      "max_epochs": 300,
+      "linear_warmup_epochs": 10,
+      "schedule_after_warmup": "cosine",
+      "minimum_learning_rate": 1e-06,
+      "gradient_norm_clip": 5.0,
+      "classification_head_dropout": 0.3,
+      "mixed_precision": true,
+      "early_stopping_patience_epochs": 40,
+      "checkpoint": "best validation score",
+      "mode": "max",
+      "class_balance": "medical: n / (C * n_c), from training only before any balancing; ScanObjectNN: 1",
+      "batch_size": 32,
+      "select": "OA",
+      "train_augmentation": {
+        "vertical_rotation_degrees": [
+          0,
+          360
+        ],
+        "isotropic_scale": [
+          0.8,
+          1.2
+        ],
+        "translation_each_axis": [
+          -0.1,
+          0.1
+        ],
+        "jitter_std": 0.01,
+        "jitter_abs_clip": 0.05,
+        "dropout_max": 0.2
+      },
+      "train_sampler": "shuffle",
+      "loss": "cross_entropy",
+      "gamma": 0.0,
+      "class_weights": "ones"
+    }
+  }
+}

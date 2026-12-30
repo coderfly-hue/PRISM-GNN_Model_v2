@@ -1,0 +1,6 @@
+task,fold_size_pattern,number_of_test_folds_of_this_type,n_test,n_label_0,n_label_1
+ideas_outcome,equal_fold_and_class_sizes,4,79,44,35
+ideas_outcome,equal_fold_and_class_sizes,1,80,44,36
+ideas_patient_control,equal_fold_and_class_sizes,3,105,19,86
+ideas_patient_control,equal_fold_and_class_sizes,1,105,20,85
+ideas_patient_control,equal_fold_and_class_sizes,1,104,19,85

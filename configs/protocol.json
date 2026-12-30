@@ -1,0 +1,288 @@
+{
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "partition_invariant": "same assignments across seeds and applicable methods; initialization, batch order and stochastic augmentation vary by run",
+  "neural": {
+    "optimizer": "AdamW",
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "max_epochs": 300,
+    "linear_warmup_epochs": 10,
+    "schedule_after_warmup": "cosine",
+    "minimum_learning_rate": 1e-06,
+    "gradient_norm_clip": 5.0,
+    "classification_head_dropout": 0.3,
+    "mixed_precision": true,
+    "early_stopping_patience_epochs": 40,
+    "checkpoint": "best validation score",
+    "mode": "max",
+    "class_balance": "medical: n / (C * n_c), from training only before any balancing; ScanObjectNN: 1"
+  },
+  "tasks": {
+    "ideas_outcome": {
+      "dataset": "IDEAS",
+      "n_classes": 2,
+      "protocol": "stratified patient 5-fold, 3 train / 1 validation / 1 test",
+      "n_folds": 5,
+      "n_points": 4096,
+      "batch_size": 8,
+      "input": [
+        "xyz",
+        "normal",
+        "curvature"
+      ],
+      "sampling": "stratified",
+      "select": "AUC",
+      "prism_gamma": 2.0,
+      "augmentation": "medical",
+      "labels": {
+        "0": "seizure-free",
+        "1": "seizure recurrence"
+      },
+      "allowed_prism": [
+        "prism_g",
+        "prism_gp",
+        "prism_m"
+      ]
+    },
+    "ideas_patient_control": {
+      "dataset": "IDEAS",
+      "n_classes": 2,
+      "protocol": "subject-level stratified 5-fold; next fold used for validation",
+      "n_folds": 5,
+      "n_points": 4096,
+      "batch_size": 8,
+      "input": [
+        "xyz",
+        "normal",
+        "curvature"
+      ],
+      "sampling": "stratified",
+      "select": "AUC",
+      "prism_gamma": 2.0,
+      "augmentation": "medical",
+      "labels": {
+        "0": "healthy control",
+        "1": "patient"
+      },
+      "allowed_prism": [
+        "prism_g"
+      ]
+    },
+    "intra": {
+      "dataset": "IntrA",
+      "n_classes": 2,
+      "protocol": "stratified grouped 5-fold by complete vascular model; next fold used for validation",
+      "n_folds": 5,
+      "n_points": 2048,
+      "batch_size": 16,
+      "input": [
+        "xyz",
+        "normal",
+        "curvature"
+      ],
+      "sampling": "fps",
+      "select": "AUC",
+      "prism_gamma": 2.0,
+      "augmentation": "medical",
+      "balanced_sampling_train_only": true,
+      "labels": {
+        "0": "healthy segment",
+        "1": "aneurysmal segment"
+      },
+      "allowed_prism": [
+        "prism_g"
+      ]
+    },
+    "scanobjectnn": {
+      "dataset": "ScanObjectNN PB_T50_RS",
+      "n_classes": 15,
+      "protocol": "official test; stratified validation subset from official train",
+      "n_folds": 1,
+      "n_points": 1024,
+      "batch_size": 32,
+      "input": [
+        "xyz"
+      ],
+      "sampling": "official",
+      "select": "OA",
+      "prism_gamma": 0.0,
+      "augmentation": "object",
+      "labels": "official category IDs",
+      "allowed_prism": [
+        "prism_g"
+      ]
+    }
+  },
+  "preprocessing": {
+    "all": "center each point cloud; divide by maximum centered L2 norm plus epsilon; no stochastic augmentation for validation or test",
+    "ideas": {
+      "per_hemisphere": 2048,
+      "minimum_per_nonempty_region": 16,
+      "pca_neighbors": 16,
+      "epsilon": 1e-08,
+      "sampling_ablations": [
+        "fps",
+        "uniform"
+      ],
+      "anatomical_labels_in_features": false
+    },
+    "intra": {
+      "if_short_train": "resample with replacement",
+      "if_short_val_test": "deterministic repetition",
+      "lesion_part_as_input": false
+    },
+    "scanobjectnn": {
+      "internal_pca_for_prism": true,
+      "use_color_or_part_or_class_labels": false
+    }
+  },
+  "training_augmentation": {
+    "medical": {
+      "rotation_degrees": [
+        -10,
+        10
+      ],
+      "isotropic_scale": [
+        0.9,
+        1.1
+      ],
+      "jitter_std": 0.005,
+      "jitter_abs_clip": 0.02,
+      "dropout_max": 0.1
+    },
+    "object": {
+      "vertical_rotation_degrees": [
+        0,
+        360
+      ],
+      "isotropic_scale": [
+        0.8,
+        1.2
+      ],
+      "translation_each_axis": [
+        -0.1,
+        0.1
+      ],
+      "jitter_std": 0.01,
+      "jitter_abs_clip": 0.05,
+      "dropout_max": 0.2
+    }
+  },
+  "clinical": {
+    "pre": [
+      "disease duration at preoperative assessment",
+      "age at preoperative assessment if available",
+      "age at onset",
+      "preoperative seizure frequency",
+      "MRI lesion side",
+      "sex"
+    ],
+    "full": [
+      "disease duration",
+      "age at surgery",
+      "actual surgical location",
+      "postoperative pathology group",
+      "age at onset",
+      "seizure frequency",
+      "MRI lesion side",
+      "sex"
+    ],
+    "fit": "train fold only; z-score continuous; impute continuous missing to 0 after scaling; learned categorical embeddings for neural models; observed flag delta=1",
+    "pre_exclusions": "No age at surgery or duration calculated at surgery. No actual site, pathology, or their missingness flags. Priors from preoperative surfaces only."
+  },
+  "prism": {
+    "shared": {
+      "hidden_dim": 128,
+      "point_k": 16,
+      "latent_regions": 32,
+      "interaction_stages": 2,
+      "hybrid_distance": {
+        "alpha_p": 1.0,
+        "alpha_n": 0.5,
+        "alpha_kappa": 0.5,
+        "alpha_h": 0.1
+      },
+      "temperature": 0.5,
+      "eta_s": 1.0,
+      "sigma_R": 0.2,
+      "normalization": "row sparsemax",
+      "lambda_bal": 1.0,
+      "lambda_order": [
+        "aux",
+        "pri",
+        "assign",
+        "graph",
+        "smooth",
+        "evi",
+        "pred"
+      ]
+    },
+    "geometry": {
+      "external_prior": false,
+      "beta": 0.0,
+      "alpha_pri": 0.0,
+      "lambda": [
+        0.2,
+        0,
+        0.01,
+        0.01,
+        0.01,
+        0.1,
+        0.1
+      ]
+    },
+    "prior_assisted": {
+      "external_prior": true,
+      "beta": 1.0,
+      "alpha_pri": 0.5,
+      "alpha_geo": 1.0,
+      "alpha_feat": 1.0,
+      "lambda": [
+        0.2,
+        0.1,
+        0.01,
+        0.01,
+        0.01,
+        0.1,
+        0.1
+      ]
+    }
+  },
+  "evaluation": {
+    "threshold": "validation Youden per medical fold only",
+    "cross_validation": "mean probabilities across five seeds within fold; pool OOF AUC/AUPRC/calibration; equal mean over folds for thresholded measures",
+    "scan": "OA and mAcc per seed on official test",
+    "bootstrap_replicates": 2000,
+    "paired_percentiles": [
+      2.5,
+      97.5
+    ],
+    "bootstrap_unit": {
+      "IDEAS": "patient within fold",
+      "IntrA": "whole vascular source within fold",
+      "ScanObjectNN": "original object with all seeds"
+    },
+    "IDEAS_complement": "paired DeLong on pooled OOF",
+    "multiplicity": "Holm-Bonferroni",
+    "two_sided_adjusted_p_cutoff": 0.05
+  },
+  "scope": {
+    "purpose": "Experiment protocol, run environment and evaluation conventions for the four tasks.",
+    "record_index": "audit/record_scope.md"
+  },
+  "environment": {
+    "os": "Ubuntu 22.04 LTS",
+    "python": "3.10.13",
+    "pytorch": "2.2.2",
+    "cuda": "12.1",
+    "gpu": "NVIDIA GeForce RTX 4090 (24 GB)",
+    "cpu": "Intel Core i9-13900K",
+    "ram_GB": 64
+  }
+}

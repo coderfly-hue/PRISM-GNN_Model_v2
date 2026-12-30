@@ -1,0 +1,548 @@
+{
+  "stem.0.0.weight": [
+    128,
+    7
+  ],
+  "stem.0.0.bias": [
+    128
+  ],
+  "stem.0.2.weight": [
+    128,
+    128
+  ],
+  "stem.0.2.bias": [
+    128
+  ],
+  "stem.1.weight": [
+    128
+  ],
+  "stem.1.bias": [
+    128
+  ],
+  "layers.0.score.0.weight": [
+    16,
+    262
+  ],
+  "layers.0.score.0.bias": [
+    16
+  ],
+  "layers.0.score.2.weight": [
+    1,
+    16
+  ],
+  "layers.0.score.2.bias": [
+    1
+  ],
+  "layers.0.message.0.weight": [
+    64,
+    262
+  ],
+  "layers.0.message.0.bias": [
+    64
+  ],
+  "layers.0.message.2.weight": [
+    128,
+    64
+  ],
+  "layers.0.message.2.bias": [
+    128
+  ],
+  "layers.0.update.0.weight": [
+    128,
+    256
+  ],
+  "layers.0.update.0.bias": [
+    128
+  ],
+  "layers.0.update.2.weight": [
+    128,
+    128
+  ],
+  "layers.0.update.2.bias": [
+    128
+  ],
+  "layers.0.norm.weight": [
+    128
+  ],
+  "layers.0.norm.bias": [
+    128
+  ],
+  "layers.1.score.0.weight": [
+    16,
+    262
+  ],
+  "layers.1.score.0.bias": [
+    16
+  ],
+  "layers.1.score.2.weight": [
+    1,
+    16
+  ],
+  "layers.1.score.2.bias": [
+    1
+  ],
+  "layers.1.message.0.weight": [
+    64,
+    262
+  ],
+  "layers.1.message.0.bias": [
+    64
+  ],
+  "layers.1.message.2.weight": [
+    128,
+    64
+  ],
+  "layers.1.message.2.bias": [
+    128
+  ],
+  "layers.1.update.0.weight": [
+    128,
+    256
+  ],
+  "layers.1.update.0.bias": [
+    128
+  ],
+  "layers.1.update.2.weight": [
+    128,
+    128
+  ],
+  "layers.1.update.2.bias": [
+    128
+  ],
+  "layers.1.norm.weight": [
+    128
+  ],
+  "layers.1.norm.bias": [
+    128
+  ],
+  "stages.0.prototype": [
+    32,
+    128
+  ],
+  "stages.0.query.weight": [
+    128,
+    128
+  ],
+  "stages.0.position.weight": [
+    3,
+    3
+  ],
+  "stages.0.encode.0.weight": [
+    1024,
+    259
+  ],
+  "stages.0.encode.0.bias": [
+    1024
+  ],
+  "stages.0.encode.2.weight": [
+    1024,
+    1024
+  ],
+  "stages.0.encode.2.bias": [
+    1024
+  ],
+  "stages.0.encode.4.weight": [
+    128,
+    1024
+  ],
+  "stages.0.encode.4.bias": [
+    128
+  ],
+  "stages.0.sim.weight": [
+    128,
+    128
+  ],
+  "stages.0.message.0.weight": [
+    512,
+    388
+  ],
+  "stages.0.message.0.bias": [
+    512
+  ],
+  "stages.0.message.2.weight": [
+    128,
+    512
+  ],
+  "stages.0.message.2.bias": [
+    128
+  ],
+  "stages.0.norm_r.weight": [
+    128
+  ],
+  "stages.0.norm_r.bias": [
+    128
+  ],
+  "stages.0.b.weight": [
+    32,
+    384
+  ],
+  "stages.0.b.bias": [
+    32
+  ],
+  "stages.0.b_out.weight": [
+    1,
+    32
+  ],
+  "stages.0.b_out.bias": [
+    1
+  ],
+  "stages.0.gate.weight": [
+    128,
+    256
+  ],
+  "stages.0.gate.bias": [
+    128
+  ],
+  "stages.0.context.0.weight": [
+    256,
+    128
+  ],
+  "stages.0.context.0.bias": [
+    256
+  ],
+  "stages.0.context.2.weight": [
+    128,
+    256
+  ],
+  "stages.0.context.2.bias": [
+    128
+  ],
+  "stages.0.norm_p.weight": [
+    128
+  ],
+  "stages.0.norm_p.bias": [
+    128
+  ],
+  "stages.1.prototype": [
+    32,
+    128
+  ],
+  "stages.1.query.weight": [
+    128,
+    128
+  ],
+  "stages.1.position.weight": [
+    3,
+    3
+  ],
+  "stages.1.encode.0.weight": [
+    1024,
+    259
+  ],
+  "stages.1.encode.0.bias": [
+    1024
+  ],
+  "stages.1.encode.2.weight": [
+    1024,
+    1024
+  ],
+  "stages.1.encode.2.bias": [
+    1024
+  ],
+  "stages.1.encode.4.weight": [
+    128,
+    1024
+  ],
+  "stages.1.encode.4.bias": [
+    128
+  ],
+  "stages.1.sim.weight": [
+    128,
+    128
+  ],
+  "stages.1.message.0.weight": [
+    512,
+    388
+  ],
+  "stages.1.message.0.bias": [
+    512
+  ],
+  "stages.1.message.2.weight": [
+    128,
+    512
+  ],
+  "stages.1.message.2.bias": [
+    128
+  ],
+  "stages.1.norm_r.weight": [
+    128
+  ],
+  "stages.1.norm_r.bias": [
+    128
+  ],
+  "stages.1.b.weight": [
+    32,
+    384
+  ],
+  "stages.1.b.bias": [
+    32
+  ],
+  "stages.1.b_out.weight": [
+    1,
+    32
+  ],
+  "stages.1.b_out.bias": [
+    1
+  ],
+  "stages.1.gate.weight": [
+    128,
+    256
+  ],
+  "stages.1.gate.bias": [
+    128
+  ],
+  "stages.1.context.0.weight": [
+    256,
+    128
+  ],
+  "stages.1.context.0.bias": [
+    256
+  ],
+  "stages.1.context.2.weight": [
+    128,
+    256
+  ],
+  "stages.1.context.2.bias": [
+    128
+  ],
+  "stages.1.norm_p.weight": [
+    128
+  ],
+  "stages.1.norm_p.bias": [
+    128
+  ],
+  "condition.kind": [
+    8,
+    128
+  ],
+  "condition.value.0.weight": [
+    128,
+    1
+  ],
+  "condition.value.0.bias": [
+    128
+  ],
+  "condition.value.1.weight": [
+    128,
+    1
+  ],
+  "condition.value.1.bias": [
+    128
+  ],
+  "condition.value.2.weight": [
+    3,
+    128
+  ],
+  "condition.value.3.weight": [
+    3,
+    128
+  ],
+  "condition.value.4.weight": [
+    128,
+    1
+  ],
+  "condition.value.4.bias": [
+    128
+  ],
+  "condition.value.5.weight": [
+    128,
+    1
+  ],
+  "condition.value.5.bias": [
+    128
+  ],
+  "condition.value.6.weight": [
+    3,
+    128
+  ],
+  "condition.value.7.weight": [
+    3,
+    128
+  ],
+  "condition.observation.weight": [
+    2,
+    128
+  ],
+  "condition.importance.weight": [
+    1,
+    128
+  ],
+  "condition.q.weight": [
+    128,
+    128
+  ],
+  "condition.k.weight": [
+    128,
+    128
+  ],
+  "condition.v.weight": [
+    128,
+    128
+  ],
+  "condition.mod.0.weight": [
+    128,
+    128
+  ],
+  "condition.mod.0.bias": [
+    128
+  ],
+  "condition.mod.2.weight": [
+    256,
+    128
+  ],
+  "condition.mod.2.bias": [
+    256
+  ],
+  "condition.rel.0.weight": [
+    512,
+    384
+  ],
+  "condition.rel.0.bias": [
+    512
+  ],
+  "condition.rel.2.weight": [
+    1,
+    512
+  ],
+  "condition.rel.2.bias": [
+    1
+  ],
+  "condition.message.0.weight": [
+    512,
+    256
+  ],
+  "condition.message.0.bias": [
+    512
+  ],
+  "condition.message.2.weight": [
+    128,
+    512
+  ],
+  "condition.message.2.bias": [
+    128
+  ],
+  "condition.norm1.weight": [
+    128
+  ],
+  "condition.norm1.bias": [
+    128
+  ],
+  "condition.norm2.weight": [
+    128
+  ],
+  "condition.norm2.bias": [
+    128
+  ],
+  "point.score.0.weight": [
+    128,
+    128
+  ],
+  "point.score.2.weight": [
+    1,
+    128
+  ],
+  "region.score.0.weight": [
+    128,
+    128
+  ],
+  "region.score.2.weight": [
+    1,
+    128
+  ],
+  "point_head.0.weight": [
+    1024,
+    128
+  ],
+  "point_head.0.bias": [
+    1024
+  ],
+  "point_head.2.weight": [
+    1024,
+    1024
+  ],
+  "point_head.2.bias": [
+    1024
+  ],
+  "point_head.4.weight": [
+    2,
+    1024
+  ],
+  "point_head.4.bias": [
+    2
+  ],
+  "region_head.0.weight": [
+    1024,
+    128
+  ],
+  "region_head.0.bias": [
+    1024
+  ],
+  "region_head.2.weight": [
+    1024,
+    1024
+  ],
+  "region_head.2.bias": [
+    1024
+  ],
+  "region_head.4.weight": [
+    2,
+    1024
+  ],
+  "region_head.4.bias": [
+    2
+  ],
+  "project.0.weight": [
+    128,
+    128
+  ],
+  "project.1.weight": [
+    128,
+    128
+  ],
+  "project.2.weight": [
+    128,
+    128
+  ],
+  "blend.0.weight": [
+    128,
+    384
+  ],
+  "blend.0.bias": [
+    128
+  ],
+  "blend.2.weight": [
+    128,
+    128
+  ],
+  "blend.2.bias": [
+    128
+  ],
+  "blend.4.weight": [
+    3,
+    128
+  ],
+  "blend.4.bias": [
+    3
+  ],
+  "head.0.weight": [
+    1024,
+    128
+  ],
+  "head.0.bias": [
+    1024
+  ],
+  "head.2.weight": [
+    1024,
+    1024
+  ],
+  "head.2.bias": [
+    1024
+  ],
+  "head.5.weight": [
+    2,
+    1024
+  ],
+  "head.5.bias": [
+    2
+  ]
+}

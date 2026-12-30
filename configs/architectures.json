@@ -1,0 +1,31 @@
+{
+  "status": "Current architecture profiles. Profile definitions and comparison records: audit/record_scope.md.",
+  "default": "candidate",
+  "profiles": {
+    "candidate": {
+      "morphology_depth": 2, "gate_width": 32,
+      "stem": [128], "score": [16], "message": [64], "update": [128],
+      "region_encoder": [1024,1024], "region_message": [512], "context": [256],
+      "blend": [128,128], "head": [1024,1024], "aux_head": [1024,1024],
+      "modulation": [128], "relation": [512], "conditioned_message": [512]
+    },
+    "readout": {
+      "morphology_depth": 2, "gate_width": 64,
+      "stem": [64], "score": [32], "message": [64], "update": [64],
+      "region_encoder": [128], "region_message": [256], "context": [128],
+      "blend": [128,128], "head": [1024,1024,1024], "aux_head": [1024,1024,1024],
+      "modulation": [128], "relation": [512], "conditioned_message": [512]
+    },
+    "compact": {
+      "morphology_depth": 2, "gate_width": 16,
+      "stem": [128], "score": [128], "message": [128], "update": [128],
+      "region_encoder": [128], "region_message": [128], "context": [128],
+      "blend": [128], "head": [128], "aux_head": [],
+      "modulation": [128], "relation": [128], "conditioned_message": [128]
+    }
+  },
+  "options": {
+    "self_loops":true, "active_edges_only":true, "morphology_chunk":256,
+    "morphology_normal":"frame", "local_frame_neighbors":16, "initial_centroid_fraction":0.1
+  }
+}
